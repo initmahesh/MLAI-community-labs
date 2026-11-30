@@ -1,0 +1,122 @@
+<svg viewBox="0 0 1800 1100" xmlns="http://www.w3.org/2000/svg" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#E4E7EF"/></pattern>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#1B2140" flood-opacity="0.10"/></filter>
+    <linearGradient id="vs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B7CF6"/><stop offset="1" stop-color="#5B45E0"/></linearGradient>
+    <marker id="aT" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="10" refY="6.5" orient="auto"><polygon points="0 0,13 6.5,0 13" fill="#0F9D8A"/></marker>
+    <marker id="aP" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="10" refY="6.5" orient="auto"><polygon points="0 0,13 6.5,0 13" fill="#4F46E5"/></marker>
+    <marker id="aO" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="10" refY="6.5" orient="auto"><polygon points="0 0,13 6.5,0 13" fill="#E08A0B"/></marker>
+    <marker id="aG" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" refX="10" refY="6.5" orient="auto"><polygon points="0 0,13 6.5,0 13" fill="#5B6478"/></marker>
+  </defs>
+  <rect width="1800" height="1100" fill="#FAFBFD"/>
+  <rect width="1800" height="1100" fill="url(#dots)"/>
+
+  <text x="900" y="58" text-anchor="middle" font-size="19" font-weight="700" letter-spacing="3" fill="#6C5CE7">LAB 4.1 · MULTI-AGENT RAG</text>
+  <text x="900" y="112" text-anchor="middle" font-size="42" font-weight="800" fill="#141B34">One orchestrator. Two specialists.</text>
+
+  <!-- PIPELINE 1 -->
+  <rect x="60" y="150" width="1680" height="270" rx="28" fill="#fff" stroke="#E1E5EE" stroke-width="2"/>
+  <rect x="90" y="172" width="400" height="46" rx="23" fill="#E3F6F1"/>
+  <text x="290" y="203" text-anchor="middle" font-size="20" font-weight="700" fill="#0B7A6B">Pipeline 1 · Reading the contract</text>
+  <text x="510" y="203" font-size="18" fill="#5B6478">runs once, when you upload</text>
+
+  <g filter="url(#sh)">
+    <rect x="100" y="250" width="280" height="110" rx="16" fill="#fff" stroke="#E1E5EE"/>
+    <rect x="440" y="250" width="280" height="110" rx="16" fill="#fff" stroke="#E1E5EE"/>
+    <rect x="780" y="250" width="280" height="110" rx="16" fill="#fff" stroke="#E1E5EE"/>
+  </g>
+  <circle cx="148" cy="305" r="22" fill="#0F9D8A"/><text x="148" y="313" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">1</text>
+  <text x="186" y="298" font-size="21" font-weight="700" fill="#141B34">Upload contract</text>
+  <text x="186" y="328" font-size="17" fill="#5B6478">Via the webhook</text>
+  <circle cx="488" cy="305" r="22" fill="#0F9D8A"/><text x="488" y="313" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">2</text>
+  <text x="526" y="298" font-size="21" font-weight="700" fill="#141B34">Split into chunks</text>
+  <text x="526" y="328" font-size="17" fill="#5B6478">Small pieces of text</text>
+  <circle cx="828" cy="305" r="22" fill="#0F9D8A"/><text x="828" y="313" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">3</text>
+  <text x="866" y="298" font-size="21" font-weight="700" fill="#141B34">Embed chunks</text>
+  <text x="866" y="328" font-size="17" fill="#5B6478">Meaning as numbers</text>
+  <line x1="382" y1="305" x2="436" y2="305" stroke="#0F9D8A" stroke-width="4" marker-end="url(#aT)"/>
+  <line x1="722" y1="305" x2="776" y2="305" stroke="#0F9D8A" stroke-width="4" marker-end="url(#aT)"/>
+  <line x1="1062" y1="305" x2="1226" y2="305" stroke="#0F9D8A" stroke-width="4" marker-end="url(#aT)"/>
+
+  <!-- vector store -->
+  <path d="M1230 245 V355 C1230 385 1530 385 1530 355 V245 Z" fill="url(#vs)"/>
+  <ellipse cx="1380" cy="245" rx="150" ry="32" fill="#9E92F8"/>
+  <text x="1380" y="312" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">Vector Store</text>
+  <text x="1380" y="340" text-anchor="middle" font-size="16" fill="#E8E5FF">searchable contract</text>
+
+  <!-- PIPELINE 2 -->
+  <rect x="60" y="440" width="1680" height="530" rx="28" fill="#fff" stroke="#E1E5EE" stroke-width="2"/>
+  <rect x="90" y="462" width="440" height="46" rx="23" fill="#ECEBFD"/>
+  <text x="310" y="493" text-anchor="middle" font-size="20" font-weight="700" fill="#4338CA">Pipeline 2 · Answering a message</text>
+  <text x="550" y="493" font-size="18" fill="#5B6478">runs on every message</text>
+
+  <!-- your message -->
+  <g filter="url(#sh)"><rect x="90" y="690" width="200" height="110" rx="16" fill="#fff" stroke="#E1E5EE"/></g>
+  <text x="190" y="738" text-anchor="middle" font-size="23" font-weight="700" fill="#141B34">Your message</text>
+  <text x="190" y="768" text-anchor="middle" font-size="17" fill="#5B6478">typed in the chat</text>
+  <line x1="292" y1="745" x2="338" y2="745" stroke="#5B6478" stroke-width="4" marker-end="url(#aG)"/>
+
+  <!-- router -->
+  <rect x="340" y="680" width="260" height="130" rx="20" fill="#141B34" filter="url(#sh)"/>
+  <rect x="362" y="700" width="92" height="26" rx="13" fill="#2A3158"/>
+  <text x="408" y="718" text-anchor="middle" font-size="13" font-weight="700" letter-spacing="2" fill="#A5B0FF">DECIDES</text>
+  <text x="362" y="758" font-size="28" font-weight="800" fill="#fff">Intent Router</text>
+  <text x="362" y="788" font-size="16" fill="#C9D0EA">Needs the contract?</text>
+
+  <!-- branches -->
+  <path d="M600 745 C690 745 680 605 756 605" fill="none" stroke="#4F46E5" stroke-width="4" marker-end="url(#aP)"/>
+  <path d="M600 745 C690 745 680 880 756 880" fill="none" stroke="#E08A0B" stroke-width="4" marker-end="url(#aO)"/>
+  <rect x="612" y="615" width="136" height="30" rx="15" fill="#4F46E5"/>
+  <text x="680" y="635" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">contract question</text>
+  <rect x="612" y="845" width="136" height="30" rx="15" fill="#E08A0B"/>
+  <text x="680" y="865" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">general message</text>
+
+  <!-- contract row -->
+  <g filter="url(#sh)">
+    <rect x="760" y="555" width="200" height="100" rx="16" fill="#fff" stroke="#E1E5EE"/>
+    <rect x="1010" y="555" width="210" height="100" rx="16" fill="#fff" stroke="#B9B4F5" stroke-width="2.5"/>
+    <rect x="1270" y="515" width="240" height="80" rx="16" fill="#fff" stroke="#E1E5EE"/>
+    <rect x="1270" y="625" width="240" height="80" rx="16" fill="#fff" stroke="#E1E5EE"/>
+    <rect x="1565" y="555" width="175" height="100" rx="16" fill="#EEF0FF" stroke="#C9CDF8"/>
+  </g>
+  <text x="780" y="598" font-size="22" font-weight="700" fill="#141B34">Query Rewriter</text>
+  <text x="780" y="628" font-size="16" fill="#5B6478">Sharpens the question</text>
+  <text x="1030" y="598" font-size="22" font-weight="700" fill="#141B34">Orchestrator</text>
+  <text x="1030" y="628" font-size="16" fill="#5B6478">Picks a specialist</text>
+  <text x="1290" y="549" font-size="21" font-weight="700" fill="#141B34">Contract Agent</text>
+  <text x="1290" y="576" font-size="16" fill="#5B6478">Searches the contract</text>
+  <text x="1290" y="659" font-size="21" font-weight="700" fill="#141B34">Risk Agent</text>
+  <text x="1290" y="686" font-size="16" fill="#5B6478">Scores risk in Snowflake</text>
+  <circle cx="1597" cy="590" r="14" fill="#4F46E5"/><path d="M1590 590 l5 5 l9 -10" fill="none" stroke="#fff" stroke-width="3"/>
+  <text x="1620" y="597" font-size="19" font-weight="700" fill="#141B34">Answer</text>
+  <text x="1585" y="630" font-size="15" fill="#5B6478">With sources</text>
+
+  <line x1="962" y1="605" x2="1006" y2="605" stroke="#4F46E5" stroke-width="4" marker-end="url(#aP)"/>
+  <path d="M1222 605 C1245 605 1245 555 1266 555" fill="none" stroke="#4F46E5" stroke-width="4" marker-end="url(#aP)"/>
+  <path d="M1222 605 C1245 605 1245 665 1266 665" fill="none" stroke="#4F46E5" stroke-width="4" marker-end="url(#aP)"/>
+  <path d="M1512 555 C1540 555 1540 590 1561 595" fill="none" stroke="#4F46E5" stroke-width="4" marker-end="url(#aP)"/>
+  <path d="M1512 665 C1540 665 1540 620 1561 615" fill="none" stroke="#4F46E5" stroke-width="4" marker-end="url(#aP)"/>
+
+  <!-- search link to vector store -->
+  <line x1="1380" y1="512" x2="1380" y2="392" stroke="#4F46E5" stroke-width="4" stroke-dasharray="9 7" marker-end="url(#aP)"/>
+  <rect x="1396" y="455" width="86" height="30" rx="15" fill="#ECEBFD"/>
+  <text x="1439" y="475" text-anchor="middle" font-size="15" font-weight="700" fill="#4338CA">search</text>
+
+  <!-- general row -->
+  <g filter="url(#sh)">
+    <rect x="760" y="825" width="460" height="110" rx="16" fill="#fff" stroke="#EBCB93"/>
+    <rect x="1565" y="825" width="175" height="110" rx="16" fill="#FFF7E8" stroke="#F0D9A8"/>
+  </g>
+  <text x="782" y="868" font-size="22" font-weight="700" fill="#141B34">Direct Response Agent</text>
+  <text x="782" y="898" font-size="16" fill="#5B6478">Replies without opening the contract</text>
+  <text x="782" y="920" font-size="15" fill="#B26A00">can look up past replies in MongoDB</text>
+  <circle cx="1597" cy="862" r="14" fill="#E08A0B"/><path d="M1590 862 l5 5 l9 -10" fill="none" stroke="#fff" stroke-width="3"/>
+  <text x="1617" y="869" font-size="17" font-weight="700" fill="#141B34">Instant reply</text>
+  <text x="1585" y="905" font-size="15" fill="#5B6478">Fast and cheap</text>
+  <line x1="1222" y1="880" x2="1561" y2="880" stroke="#E08A0B" stroke-width="4" marker-end="url(#aO)"/>
+  <text x="1392" y="866" text-anchor="middle" font-size="15" font-weight="700" fill="#B26A00">no contract search</text>
+
+  <!-- shared bar -->
+  <rect x="300" y="1000" width="1200" height="74" rx="37" fill="#141B34"/>
+  <text x="900" y="1044" text-anchor="middle" font-size="21" fill="#E6E9F5"><tspan font-weight="700" fill="#fff">Shared by every agent:</tspan> one OpenAI chat model + Simple Memory for the conversation.</text>
+</svg>
