@@ -16,7 +16,7 @@ Before you begin, confirm all of the following are in place:
 
 1. You have completed all labs from the previous weeks.
 2. The contract-review app you have been building since Week 1 is running locally in Claude Code.
-3. You have access to an Azure account where you can create an Azure AI Foundry resource. New accounts receive $300 in free credits — you will set this up in Step 4.
+3. You have access to an Azure account where you can create an Azure AI Foundry resource. New accounts receive $300 in free credits. [Watch: How to create an Azure AI Foundry account](https://youtu.be/Is3GgsCEPho?si=WhCt7DQQG_UOMP2o). [Watch: How to create a resource group in Azure](https://youtu.be/bTeD1Ec62dY?si=gBTiO-oc0M3hvv2q). Official Azure doc: [Create a multi-service resource for Azure AI services](https://learn.microsoft.com/en-us/azure/ai-services/multi-service-resource?tabs=portal&pivots=azportal).
 4. Download the MSA (Master Services Agreement) sample contract — **[Download From Here](https://drive.google.com/file/d/1kJpujNVGU7Bk8nu35s3BZCtAWo-gHiqb/view?usp=sharing)** — you will upload this into your app when generating the dataset.
 
 ---
@@ -142,11 +142,11 @@ Export `config.json` in this format:
 
 **Action items**:
 
-1. Go to Azure AI Foundry and create a new account. [Watch: How to create an Azure AI Foundry account](https://youtu.be/Is3GgsCEPho?si=WhCt7DQQG_UOMP2o). New accounts receive $300 in free credits.
+1. Go to Azure AI Foundry and create a new account. New accounts receive $300 in free credits. [Watch: How to create an Azure AI Foundry account](https://youtu.be/Is3GgsCEPho?si=WhCt7DQQG_UOMP2o).
 
 ![image](./assets/5.png)
 
-2. Once your account is ready, create a new resource group first. [Watch: How to create a resource group in Azure](https://youtu.be/bTeD1Ec62dY?si=gBTiO-oc0M3hvv2q). Then create a new project inside that resource.
+2. Once your account is ready, create a new resource group first. [Watch: How to create a resource group in Azure](https://youtu.be/bTeD1Ec62dY?si=gBTiO-oc0M3hvv2q). Official Azure doc: [Create a multi-service resource for Azure AI services](https://learn.microsoft.com/en-us/azure/ai-services/multi-service-resource?tabs=portal&pivots=azportal). Then create a new project inside that resource.
 
 ![image](./assets/6.png)
 
