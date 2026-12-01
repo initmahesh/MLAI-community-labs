@@ -43,7 +43,7 @@ The sample document is a United Nations *Technology and Innovation Report 2025* 
 
 ✅ The **Qdrant community node** installed in n8n (the ingestion half of the workflow uses it). See [Set Up Your Credentials](#set-up-your-credentials).
 
-✅ **The workflow file**: [download vision-rag-cohere-workflow.json](https://pragyaallc-my.sharepoint.com/:u:/g/personal/anushka_srivastava_legalgraph_ai/IQAnA_VurssbQI2McCR38zBrAXfI-qSiTSWizZlZRCVMww8?e=XCbUpA).
+✅ **The workflow file**: [download vision-rag-cohere-workflow.json](https://pragyaallc-my.sharepoint.com/:u:/g/personal/anushka_srivastava_legalgraph_ai/IQBYv_jk-UFhR4l6iyMbrRoKAcCe1imbtNjPbDyaDnLSZdw?e=Ig6Ie4).
 
 ---
 
