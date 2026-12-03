@@ -30,9 +30,9 @@ By the end, you'll have an n8n workflow that answers "Is that clause risky?" wit
 
 ✅ **Lab 2.2 done.** You have the working Agentic RAG workflow from [Lab 2.2](../../week-2/2.2-n8n-agenticRAG/Readme.md): two Webhook nodes, an Intent Router, a Direct Response Agent, an AI Node — Query Rewriter, an AI Agent, two Vector Store nodes, and two Respond to Webhook nodes, all wired and working.
 
-✅ **MongoDB Atlas cluster** with the `testdataset` collection loaded. Not set up yet? Complete the [MongoDB Setup lab](https://github.com/initmahesh/MLAI-community-labs/blob/main/Cohort-Labs/cohort-10/week-4/4.2-n8n-multiagent/setup/mongoDBSetup/Readme.md) and save your connection string.
+✅ **MongoDB Atlas cluster** with the `testdataset` collection loaded. Not set up yet? Complete the [MongoDB Setup lab](./setup/mongoDBSetup/Readme.md) and save your connection string.
 
-✅ **Snowflake account** with the `CONTRACT_DB.PUBLIC.CONTRACT_RISKS` table loaded. Not set up yet? Complete the [Snowflake Setup lab](https://github.com/initmahesh/MLAI-community-labs/blob/main/Cohort-Labs/cohort-10/week-4/4.2-n8n-multiagent/setup/snowflakeSetup/Readme.md) and save your account identifier, username, password, and warehouse name.
+✅ **Snowflake account** with the `CONTRACT_DB.PUBLIC.CONTRACT_RISKS` table loaded. Not set up yet? Complete the [Snowflake Setup lab](./setup/snowflakeSetup/Readme.md) and save your account identifier, username, password, and warehouse name.
 
 ✅ **OpenAI API key** with credit, the same one you used in Lab 2.2.
 
@@ -47,7 +47,7 @@ By the end, you'll have an n8n workflow that answers "Is that clause risky?" wit
 | **Best for** | Getting up and running fast | Understanding every node and setting |
 | **What you do** | Import a ready-made file and add your credentials | Add and configure each new node yourself |
 
-✅ **For the import path:** [download the finished workflow JSON](https://drive.google.com/file/d/1wk9Mmm8Gmma5Dllt9WyfS-82LL3E25KX/view?usp=sharing).
+✅ **For the import path:** [download the finished workflow JSON](https://pragyaallc-my.sharepoint.com/:u:/g/personal/anushka_srivastava_legalgraph_ai/IQCG_pjE960LSpta2oMuROKfAaeMPliT5sB-Mu6LfewIN9c?e=R5Ofg8).
 
 Both give you the same workflow. 👉 **[Build from Scratch →](./build-from-scratch.md)**, then come back here to [Test Everything](#test-everything).
 
@@ -145,6 +145,8 @@ Wait for the full response. Then send this as a separate second message:
 > What termination date did you tell me earlier?
 
 Expected: The second question has no contract content in it at all. The system should look at the conversation history, find the termination date it returned in the first message, and repeat it. If memory is not working, the response will be confused or empty.
+
+![Screenshot placeholder — Test 5 showing memory working across two messages](images/41.png)
 
 ![Screenshot placeholder — Test 5 showing memory working across two messages](images/36.png)
 
