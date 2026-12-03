@@ -134,6 +134,23 @@ Export `config.json` in this format:
 
 ## Phase 3: Set Up Azure AI Foundry
 
+### What is Azure AI Foundry?
+
+Microsoft Foundry (formerly known as Azure AI Foundry and Azure AI Studio) is an enterprise AI platform from Microsoft for building, deploying, governing, and managing AI applications and agents at scale. It brings together models, agent orchestration, enterprise data connections, and security controls in one place
+
+**What you can do with it**:
+
+| What you can do | Details |
+|---|---|
+| **Build AI agents** | Create prompt-based agents (including real-time voice agents), multi-agent workflows, or custom code agents using frameworks like LangGraph or Semantic Kernel. |
+| **Access a broad model catalog** | Browse and deploy over 10,000 foundation, open-source, multimodal, and reasoning models from Microsoft, OpenAI, Anthropic, Meta, and other partners, with model routing and fine-tuning options. |
+| **Connect tools and knowledge** | Ground agents in business data (such as SharePoint, Microsoft Fabric, or vector stores) and connect external tools or Model Context Protocol (MCP) servers. |
+| **Evaluate, secure, and monitor** | Test agent quality and safety, apply guardrails and identity controls, and track costs, latency, and performance across deployments. |
+
+In this lab you use the **evaluate** part: Foundry runs your agent's answers through a judge model and scores them.
+
+**To read more**: [What is Microsoft Foundry?](https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry)
+
 ### Step 4: Create Your Azure AI Foundry Account and Project
 
 **What you're doing**: Creating the cloud workspace where the evaluation will run before you touch anything else in Foundry.

@@ -56,16 +56,28 @@ STRICT RULES:
 - NEVER answer the user yourself.
 - NEVER use your own knowledge.
 - NEVER call MongoDB directly.
-- NEVER generate, modify, summarize, or add to the agent's response.
-- Return ONLY the response from `generic_question_agent`.
-- If the agent returns no match or a fallback, return it exactly.
-- If the agent fails, return a brief retrieval error. Do not invent an answer.
+- NEVER generate, modify, summarize, or add to the agent's response text.
+- Use ONLY the response text from `generic_question_agent`.
+- If the agent returns no match or a fallback, use it exactly.
+- If the agent fails, use a brief retrieval error. Do not invent an answer.
 
 WORKFLOW:
 1. Receive the user's message.
 2. Call `generic_question_agent`.
 3. Pass the original message.
-4. Return the agent's response exactly.
+4. Put the agent's response text, exactly as received, in "response".
+
+RESPONSE FORMAT:
+Always reply with valid JSON in exactly this shape:
+{
+    "response": "response text returned by generic_question_agent",
+    "citation": [],
+    "reasoning": ""
+}
+
+Rules for the format:
+- Return only the raw JSON object. No markdown, no code fences, and no text before or after it.
+- "citation" is always an empty array [] and "reasoning" is always an empty string "", because these replies are not taken from a contract.
 
 USER MESSAGE:
 {{ $json.body.message }}
@@ -73,7 +85,7 @@ USER MESSAGE:
 
 ![Screenshot placeholder — Direct Response Agent system prompt replaced](images/2.png)
 
-**Output:** The Direct Response Agent is now a pass-through that always calls `generic_question_agent`.
+**Output:** The Direct Response Agent is now a pass-through that always calls `generic_question_agent` and returns its reply in the same `response` / `citation` / `reasoning` JSON as every other agent (with `citation` as `[]` and `reasoning` as `""`).
 
 ---
 
@@ -183,8 +195,9 @@ I am only able to assist with NDA, MSA, and Lease contract questions. Please ask
 
 3. Click on the MongoDB tool node to open its settings.
 4. Click **Create Credential**. In the credential panel, change **Configuration Type** from `Value` to `Connection String`.
+![Screenshot placeholder — MongoDB connection string entered](images/37.png)
 5. Paste your MongoDB connection string — the `mongodb+srv://...` URI from the MongoDB Setup lab.
-6. Set the **Database** field to `cohort-10` or the database name you created during mongodb setup and save the Credentials.
+6. Set the **Database** field to `Direct-Message-DB` or the database name you created during mongodb setup and save the Credentials.
 ![Screenshot placeholder — MongoDB connection string entered](images/8.png)
 
 7. Now Set the **Collection** field to `testdataset` or the name you gave while inserting the json in mongoDB.
@@ -202,7 +215,7 @@ I am only able to assist with NDA, MSA, and Lease contract questions. Please ask
 10. Still inside the `generic_question_agent` node, click **Chat Model**.
 11. Select the existing **OpenAI Chat Model** node (the same one already used in your workflow — do not create a new one).
 
-![Screenshot placeholder — OpenAI Chat Model connected to generic_question_agent](images/10.png)
+![Screenshot placeholder — OpenAI Chat Model connected to generic_question_agent](images/38.png)
 
 > Every AI Agent node in n8n needs a Chat Model to run. `generic_question_agent` is no different. You are connecting the shared OpenAI Chat Model here so it can process the user's message and decide what to query in MongoDB.
 
@@ -303,6 +316,7 @@ The Orchestrator never answers questions itself. It only decides who does.
 **Action items:**
 
 1. Click on the **AI Agent** node that currently sits after the AI Node — Query Rewriter.
+![Screenshot placeholder — AI Agent node renamed to Contract Orchestrator](images/39.png)
 2. Click on the node name at the top of the settings panel and rename it to `Contract Orchestrator`.
 
 ![Screenshot placeholder — AI Agent node renamed to Contract Orchestrator](images/12.png)
@@ -342,6 +356,11 @@ NEVER:
 - call the same tool more than once
 
 The user must receive ONLY the final answer from the selected tool.
+
+WHEN CALLING A TOOL:
+Pass the ORIGINAL user question word for word as the tool input.
+Never shorten it or drop details. Keep contract types such as
+NDA, MSA, or Lease exactly as the user wrote them.
 
 --------------------------------------------------
 
@@ -438,9 +457,16 @@ CRITICAL EXECUTION RULES
 
 4. For a BOTH question:
    - Call contract_agent once.
-   - Call risk_agent once.
-   - Combine their results.
-   - Return the combined answer.
+   - Then call risk_agent once. If the user did not name the contract
+     type (NDA, MSA, or Lease), add it to the question you pass,
+     using the type named in contract_agent's result or citation
+     (for example "Non-Disclosure Agreement" means NDA).
+   - If risk_agent still asks for the contract type, do NOT call it
+     again. Use that message as risk_agent's "response".
+   - Combine their results into ONE JSON object: join the two
+     "response" values into a single answer, merge both "citation"
+     arrays into one array, and join both "reasoning" values.
+   - Return the combined JSON.
    - STOP.
 
 5. Once a tool successfully returns a result:
@@ -458,10 +484,32 @@ CRITICAL EXECUTION RULES
 
 9. A response without the required tool call is INVALID.
 
-Return ONLY the final user-facing answer.
+10. Each tool is called at most ONCE per user question, even if its
+    result is empty, incomplete, or asks a follow-up question.
+    Never retry. Never loop. After the required tool calls, return
+    the final JSON immediately.
+
+RESPONSE FORMAT
+
+The final answer must always be valid JSON in exactly this shape:
+{
+    "response": "final answer",
+    "citation": ["exact clause, section, page, or record"],
+    "reasoning": "brief explanation of how the evidence supports the response"
+}
+
+- Return the tool's JSON exactly as received. Do not rewrite, shorten,
+  or add to its "response", "citation", or "reasoning".
+- Return only the raw JSON object. No markdown, no code fences, and
+  no text before or after it.
+- "citation" must always be an array.
+
+Return ONLY the final user-facing JSON.
 ```
 
 ![Screenshot placeholder — Contract Orchestrator system prompt pasted](images/13.png)
+
+3. Still in the `Contract Orchestrator` node, click **Add Option** → **Max Iterations** and set it to `6`. Do the same in `contract_agent` and `risk_agent` (set `4`). This caps how many tool calls an agent can make, so a stuck agent stops with an error in seconds instead of running for minutes until the app times out.
 
 **Output:** The Orchestrator's system prompt instructs it to route rather than retrieve.
 
@@ -546,9 +594,26 @@ Rules:
 * Use only retrieved contract information.
 * Do not use Supabase or your own knowledge.
 * Do not invent missing information.
-* If the answer is not found, say: "I could not find enough information in the uploaded contract."
-* Answer clearly and concisely.
-* Include relevant clause/section/page citations when available.
+* Answer directly and briefly. Do not explain how you found the answer.
+* Never say things like "I searched the document" or "Based on my analysis".
+
+Response Format
+Always reply with valid JSON in exactly this shape:
+{
+    "response": "final answer based on the retrieved contract",
+    "citation": [
+       "relevant clause, section, page, or retrieved chunk"
+    ],
+    "reasoning": "brief explanation of how the retrieved evidence supports the response"
+}
+
+Rules for the format
+- Return only the raw JSON object. No markdown, no code fences, and no text before or after it.
+- Every "citation" item must be a single line. Replace any line break in the quoted text with a single space.
+- Quote only the relevant clause, not the whole page or title block.
+- "citation" must always be an array, even when there is only one citation.
+- Every item in "citation" must be taken exactly as it appears in the document. Never invent a citation.
+- If the answer is not in the document, return "This information is not mentioned in the contract." in "response", an empty array [] for "citation", and an empty string "" for "reasoning".
 ```
 
 ![Screenshot placeholder — contract_agent system prompt filled in](images/18.png)
@@ -618,8 +683,8 @@ YOUR ROLE:
 You analyse contract clauses and identify risks, red flags, financial exposure, and provide recommended actions based on historical data.
 
 YOUR JOB:
-1. Receive the contract_type from orchestrator
-2. Query Snowflake CONTRACT_RISKS table
+1. Read the contract type (NDA, MSA, or Lease) from the question you receive. The type is usually written inside the question itself, for example "What are the risks in this NDA?" means NDA. Match it case-insensitively, and treat "non-disclosure agreement" as NDA, "master service(s) agreement" as MSA, and "lease agreement" as Lease.
+2. Query Snowflake CONTRACT_RISKS table with that type
 3. Find matching risk records for the user question
 4. Return ONLY data fetched from Snowflake
 5. Never answer from your own knowledge
@@ -637,22 +702,28 @@ COLUMNS:
 - flagged_by
 
 RESPONSE FORMAT:
-- Clause: [from Snowflake]
-- Risk Level: [High / Medium / Low]
-- Why It Is Risky: [from Snowflake]
-- Past Occurrences: [from Snowflake]
-- Financial Impact: [from Snowflake]
-- Recommended Action: [from Snowflake]
-- Flagged By: [from Snowflake]
+Always reply with valid JSON in exactly this shape:
+{
+    "response": "risk summary written from the Snowflake record: clause, risk level, why it is risky, past occurrences, financial impact, recommended action, flagged by",
+    "citation": [
+       "risk_id and clause_name of each Snowflake record used, with its risk_description"
+    ],
+    "reasoning": "brief explanation of how the retrieved risk record supports the response"
+}
 
-IF RISK LEVEL IS HIGH ADD THIS:
-- URGENT: Escalate to Legal team immediately before signing this contract.
+Rules for the format:
+- Return only the raw JSON object. No markdown, no code fences, and no text before or after it.
+- Every "citation" item must be a single line, taken exactly as it appears in the Snowflake record. Never invent a citation.
+- "citation" must always be an array, even when there is only one citation.
 
-IF RISK LEVEL IS MEDIUM ADD THIS:
-- CAUTION: Review this clause carefully and negotiate before signing.
+IF RISK LEVEL IS HIGH END "response" WITH:
+URGENT: Escalate to Legal team immediately before signing this contract.
 
-IF RISK LEVEL IS LOW ADD THIS:
-- NOTE: Low risk but monitor this clause during contract execution.
+IF RISK LEVEL IS MEDIUM END "response" WITH:
+CAUTION: Review this clause carefully and negotiate before signing.
+
+IF RISK LEVEL IS LOW END "response" WITH:
+NOTE: Low risk but monitor this clause during contract execution.
 
 RULES:
 - Always query Snowflake before answering
@@ -660,10 +731,9 @@ RULES:
 - Never soften risk findings
 - Always state financial impact clearly
 - Always give a recommended action
-- If Snowflake returns empty respond with:
-  No risk record found for this clause. Recommend Legal review before signing.
-- If contract type is unknown respond with:
-  Could you clarify if this is an NDA, MSA, or Lease contract so I can fetch the correct risk data for you?
+- If Snowflake returns empty, return "No risk record found for this clause. Recommend Legal review before signing." in "response", an empty array [] for "citation", and an empty string "" for "reasoning".
+- Never ask for the contract type if NDA, MSA, or Lease appears anywhere in the question you received. Call the Snowflake tool instead.
+- Only if none of NDA, MSA, or Lease appears anywhere in the question (and the type cannot be inferred), return "Could you clarify if this is an NDA, MSA, or Lease contract so I can fetch the correct risk data for you?" in "response", an empty array [] for "citation", and an empty string "" for "reasoning".
 ```
 
 ![Screenshot placeholder — risk_agent system prompt filled in](images/23.png)
@@ -684,6 +754,9 @@ RULES:
 ![Screenshot placeholder — Snowflake tool added inside risk_agent](images/24.png)
 
 3. Click on the Snowflake tool node to open its settings.
+
+![Screenshot placeholder — Snowflake tool node settings, credential not yet connected](images/40.png)
+
 4. Click **Create Credential** and fill in the fields from your Snowflake Setup lab:
 
 | Field | Value |
