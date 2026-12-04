@@ -18,7 +18,7 @@ By the end of this lab you will have a working multi-agent workflow you can prev
 
 Before you begin, confirm all of the following are in place:
 
-1. You have completed Lab 4.1 and have an active Azure AI Foundry project.
+1. You have completed Lab 3.3 and have an active Azure AI Foundry project.
 2. Download both knowledge base documents below and save them to your desktop — you will upload them to the specialist agents in Phase 3.
 
 ### Knowledge Base Files
@@ -50,7 +50,7 @@ The Router Agent never answers the question itself. It reads the question, retur
 
 #### 1a. Open Build
 
-1. Open [Azure AI Foundry](https://ai.azure.com) and navigate to the project you created in Lab 4.1.
+1. Open [Azure AI Foundry](https://ai.azure.com) and navigate to the project you created in Lab 3.3.
 2. On the Top Right, click **Build**.
 
 ![image](./assets/1.png)

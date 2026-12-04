@@ -187,7 +187,7 @@ The MongoDB tool isn't attached to `generic_question_agent`. Attach the tool nod
 
 **Contract Orchestrator calls `contract_agent` for risk questions**
 
-The old AI Agent system prompt is still in place. Open the Contract Orchestrator node, delete everything in the **System Message** field, and paste the orchestration prompt in full. See [Part 3 of Build from Scratch](./build-from-scratch.md#part-3-splitting-the-rag-agent-into-an-orchestrator-and-two-specialists).
+The old AI Agent system prompt is still in place. Open the Contract Orchestrator node, delete everything in the **System Message** field, and paste the orchestration prompt in full. See [Part 2 of Build from Scratch](./build-from-scratch.md#part-2-splitting-the-rag-agent-into-an-orchestrator-and-two-specialists).
 
 ---
 

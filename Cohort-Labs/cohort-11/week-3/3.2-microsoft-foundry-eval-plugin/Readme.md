@@ -1,10 +1,10 @@
-# Lab 3.3: Evaluating Your n8n AI Agent with Azure AI Foundry
+# Lab 3.2: Evaluating Your n8n AI Agent with Azure AI Foundry
 
 ![image](./assets/diagram.png)
 
 ## Closing the Loop — From Building to Measuring What Your Agent Actually Does
 
-You have come a long way. Over the previous weeks you built a contract-review app, wired it to an n8n agentic RAG backend, and connected a Supabase database to capture user feedback. The app works — but "it works" is not the same as "it works well." That gap is exactly what this lab closes.
+You have come a long way. Over the previous weeks you built a contract-review app, wired it to an n8n agentic RAG backend, and in [Lab 3.1](../3.1-connectors-feedback-form/Readme.md) connected a Supabase database to capture chats and user feedback. The app works — but "it works" is not the same as "it works well." That gap is exactly what this lab closes.
 
 This week the focus is **evaluation**. You will measure how well your agent actually answers questions by running a structured eval inside Azure AI Foundry. By the end of this lab you will have a scored report across five quality dimensions — Relevance, Groundedness, Coherence, Similarity, and Fluency — that tells you, with numbers, how your agent is performing.
 
@@ -14,7 +14,7 @@ This week the focus is **evaluation**. You will measure how well your agent actu
 
 Before you begin, confirm all of the following are in place:
 
-1. You have completed all labs from the previous weeks.
+1. You have completed the labs from Weeks 1 and 2, and [Lab 3.1](../3.1-connectors-feedback-form/Readme.md).
 2. The contract-review app you have been building since Week 1 is running locally in Claude Code.
 3. You have access to an Azure account where you can create an Azure AI Foundry resource. New accounts receive $300 in free credits. [Watch: How to create an Azure AI Foundry account](https://youtu.be/Is3GgsCEPho?si=WhCt7DQQG_UOMP2o). [Watch: How to create a resource group in Azure](https://youtu.be/bTeD1Ec62dY?si=gBTiO-oc0M3hvv2q). Official Azure doc: [Create a multi-service resource for Azure AI services](https://learn.microsoft.com/en-us/azure/ai-services/multi-service-resource?tabs=portal&pivots=azportal).
 4. Download the MSA (Master Services Agreement) sample contract — **[Download From Here](https://drive.google.com/file/d/1kJpujNVGU7Bk8nu35s3BZCtAWo-gHiqb/view?usp=sharing)** — you will upload this into your app when generating the dataset.
@@ -394,3 +394,11 @@ When you configure the evaluation, the **Judge model** dropdown may be locked an
 The fix takes about five minutes and you only do it once per project: deploy the model first, then come back to the evaluation.
 
 [Go to the fix: Deploy the Judge Models in Azure AI Foundry →](./foundry-judge-model-fix/Readme.md)
+
+---
+
+## What's Next
+
+In this lab, Azure AI Foundry evaluated an agent built somewhere else: your n8n agent. In the next lab, you build, publish, monitor, and evaluate an agent inside Foundry itself.
+
+[Go to Lab 3.3: Build, Deploy & Evaluate Your First AI Agent in Azure AI Foundry →](../3.3-azureaifoundary-agent/Readme.md)

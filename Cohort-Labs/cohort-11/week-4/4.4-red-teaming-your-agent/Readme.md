@@ -1,4 +1,8 @@
-# Red Teaming Your AI Agent in Azure AI Foundry
+[← Lab 3.3 — Build, Deploy & Evaluate Your First AI Agent in Azure AI Foundry](../../week-3/3.3-azureaifoundary-agent/Readme.md)
+
+---
+
+# Lab 4.4: Red Teaming Your AI Agent in Azure AI Foundry
 
 ![Monitoring Section](./redteamingassets/image.png)
 
@@ -295,7 +299,7 @@ You'll see an overview panel with aggregate scores for every risk category you t
 
 Click on **"Active Run"** (or the run you just completed) to see the full conversation-level detail.
 
-![Pass Fail Detail](images/9.png)
+![Pass Fail Detail](../../week-3/3.3-azureaifoundary-agent/images/9.png)
 
 For **every single adversarial prompt**, you'll see:
 
@@ -384,4 +388,4 @@ Navigate back to **Monitoring** and look for:
 
 ---
 
-*Built with Azure AI Foundry · Week 4 Lab · MLAI Community Labs*
+*Built with Azure AI Foundry · Lab 4.4 · MLAI Community Labs*
