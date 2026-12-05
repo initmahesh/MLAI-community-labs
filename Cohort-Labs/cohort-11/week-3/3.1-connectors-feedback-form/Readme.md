@@ -375,4 +375,4 @@ Once it finishes, your code is updated on GitHub. 🎉
 
 Feedback tells you how people feel about the app — but it doesn't tell you whether the code underneath is actually sound. That's what the next lab checks.
 
-[Go to Lab 3.2: Review Your App Using Claude's Sub Agent →](../3.2-code-review-subagent/Readme.md)
+[Go to Lab 3.2: Find Out If Your Agent's Answers Are Actually Good →](../3.2-microsoft-foundry-eval-plugin/Readme.md)

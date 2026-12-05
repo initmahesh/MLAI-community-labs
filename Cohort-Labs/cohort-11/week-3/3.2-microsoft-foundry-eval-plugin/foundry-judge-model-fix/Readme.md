@@ -1,4 +1,4 @@
-# Lab 3.3: Fix the Greyed-Out Judge Model in Azure AI Foundry
+# Lab 3.2: Fix the Greyed-Out Judge Model in Azure AI Foundry
 
 ## When the Dropdown Stays Locked — Why It Happens and How to Fix It
 

@@ -1,4 +1,4 @@
-# Build, Deploy & Evaluate Your First AI Agent in Azure AI Foundry
+# Lab 3.3: Build, Deploy & Evaluate Your First AI Agent in Azure AI Foundry
 
 ![image](./images/image.png)
 
@@ -26,9 +26,9 @@
 
 ## Overview
 
-Building an AI agent is only half the job. To be useful, it has to be reliable, safe, and easy for people to reach, which means testing it, setting guardrails, publishing it, and keeping an eye on how it performs.
+In [Lab 3.2](../3.2-microsoft-foundry-eval-plugin/Readme.md), you used Azure AI Foundry to evaluate an agent that was built somewhere else: your n8n agent. Foundry was only the place where its answers were scored. In this lab, everything happens in one place. You build the agent in Foundry, test it, publish it, monitor it, and evaluate it, all in the same workspace.
 
-In this lab, you'll build a **Contract Review Agent** in Azure AI Foundry and publish it where your team already works. It reads uploaded contracts, flags risky clauses, remembers past conversations, looks up your CRM data in Airtable, and runs without writing any code.
+You'll build a **Contract Review Agent** in Azure AI Foundry and publish it where your team already works. It reads uploaded contracts, flags risky clauses, remembers past conversations, looks up your CRM data in Airtable, and runs without writing any code.
 
 **Create agent → add tools and memory → set guardrails → test → publish to Teams → monitor and evaluate**
 
@@ -498,6 +498,8 @@ This is where things get exciting. You're going to take your agent from the Azur
 
 ### 8.1 Go to the Publish Section
 
+> **⚠️ Warning:** You can publish your agent to Microsoft Teams only if you sign in with an **enterprise (work or school) email**, such as one from your organization's Microsoft 365 tenant. Personal emails (for example Gmail or Outlook.com) can't publish to Teams. If you don't have an enterprise email, you can still monitor your agent: skip Parts 8 and 9 and move on to [Part 10 — Monitor Your Agent](#part-10--monitor-your-agent).
+
 1. In the right top corner, click **"Publish"** (or look for a **"Deploy"** tab at the top of your agent page)
 2. You'll see a list of deployment targets — click on **"Teams and Microsoft 365 Copilot"**
 
@@ -843,12 +845,12 @@ Congratulations — here's a recap of everything you accomplished:
 
 ---
 
-*Built with Azure AI Foundry · Week 4 Lab · MLAI Community Labs*
+*Built with Azure AI Foundry · Lab 3.3 · MLAI Community Labs*
 
 ---
 
 ## Next Lesson
 
-Ready to go deeper? Learn how to stress-test your agent for safety vulnerabilities using Azure AI Foundry's built-in Red Teaming tools.
+Your agent is built and published, but your `contract-review-app` can't talk to it yet. In the next lab you'll connect the app to your Foundry agent and add a dropdown so users can choose between the n8n agent and the Foundry agent.
 
-**[→ Red Teaming Your AI Agent](./redteaming.md)**
+**[→ Lab 3.4: Connect Your App to Your Foundry Agent](../3.4-connect-your-app-to-foundry-agent/Readme.md)**

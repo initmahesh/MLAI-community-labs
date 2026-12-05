@@ -1,8 +1,8 @@
-# Lab 3.2: Review Your App Using Claude's Sub Agent
+# Lab 4.2: Review Your App Using Claude's Sub Agent
 
 ## From Working to Well-Built — Give Your App a Standing Code Reviewer
 
-You built `contract-review-app` in week 1, updated its backend in week 2, and wired it to a feedback form and Supabase in Lab 3.1. It works — you've tested it end to end — upload, ingest, ask, answer, all of it. But "it works" and "it's built well" aren't the same thing. Nobody's actually looked at the code itself and asked: is this handling errors properly? Is anything here a security risk? Is any of this more complicated than it needs to be?
+You built `contract-review-app` in week 1, updated its backend in week 2, wired it to a feedback form and Supabase in [Lab 3.1](../../week-3/3.1-connectors-feedback-form/Readme.md), and measured the quality of its answers in [Lab 3.2](../../week-3/3.2-microsoft-foundry-eval-plugin/Readme.md). It works — you've tested it end to end — upload, ingest, ask, answer, all of it. But "it works" and "it's built well" aren't the same thing. Nobody's actually looked at the code itself and asked: is this handling errors properly? Is anything here a security risk? Is any of this more complicated than it needs to be?
 
 That's what this lab fixes. You're going to install a plugin called **Superpowers**, use one of its skills to build yourself a dedicated **code review agent**, and point that agent at your own project.
 
@@ -24,7 +24,7 @@ Here's the flow for this lab:
 
 ## Prerequisites
 
-✅ **Lab 3.1 done** — you have a working `contract-review-app` with a feedback form connected to Supabase.
+✅ **Lab 3.1 done** — you have a working `contract-review-app` with a feedback form connected to Supabase. [Lab 3.2](../../week-3/3.2-microsoft-foundry-eval-plugin/Readme.md) is not required for this lab, but it is a good companion: it tells you how good the answers are, and this lab tells you how well the code behind them is built.
 
 ✅ **Claude Code Desktop** installed and signed in.
 
@@ -184,7 +184,7 @@ You now have a way to check your project's code quality. Next time, you can run 
 
 ### Plugins vs. Connectors — When to Use Which
 
-Between [Lab 3.1](../3.1-connectors-feedback-form/Readme.md) and this lab, you've now used both a connector and a plugin — and they solve two different problems. Here's how to tell them apart:
+Between [Lab 3.1](../../week-3/3.1-connectors-feedback-form/Readme.md) and this lab, you've now used both a connector and a plugin — and they solve two different problems. Here's how to tell them apart:
 
 | | Plugin | Connector |
 |---|---|---|
@@ -203,7 +203,3 @@ Between [Lab 3.1](../3.1-connectors-feedback-form/Readme.md) and this lab, you'v
 - **A proper code review tells you things a working demo can't.** Your app passed every test in earlier labs — upload, ingest, ask, answer, all of it. None of that told you whether the code underneath was actually sound. Running it through the `code-reviewer` agent surfaced real issues — bugs, security gaps, sloppy error handling — that only show up when someone actually reads the code, not just uses the app.
 
 ---
-
-Your code is in good shape now, and your app is collecting real chats and feedback. But feedback tells you how people feel about an answer — not whether it was actually correct. That's the gap the next lab closes.
-
-[Go to Lab 3.3: Find Out If Your Agent's Answers Are Actually Good →](../3.3-microsoft-foundry-eval-plugin/Readme.md)
