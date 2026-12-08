@@ -7,13 +7,12 @@ Add each new agent and tool to your Lab 2.2 workflow node by node, and learn why
 ## Table of Contents
 
 - [Part 1: Give Off-Topic Messages Controlled Replies](#part-1-give-off-topic-messages-controlled-replies)
-- [Part 2: Fixing the Query Writer Prompt](#part-2-fixing-the-query-writer-prompt)
-- [Part 3: Splitting the RAG Agent Into an Orchestrator and Two Specialists](#part-3-splitting-the-rag-agent-into-an-orchestrator-and-two-specialists)
-- [Part 4: Configuring contract_agent](#part-4-configuring-contract_agent)
-- [Part 5: Wiring risk_agent to Snowflake](#part-5-wiring-risk_agent-to-snowflake)
-- [Part 6: Connecting the OpenAI Chat Model to the New Agents](#part-6-connecting-the-openai-chat-model-to-the-new-agents)
-- [Part 7: Giving Every Agent a Shared Memory](#part-7-giving-every-agent-a-shared-memory)
-- [Part 8: Final Checklist](#part-8-final-checklist)
+- [Part 2: Splitting the RAG Agent Into an Orchestrator and Two Specialists](#part-2-splitting-the-rag-agent-into-an-orchestrator-and-two-specialists)
+- [Part 3: Configuring contract_agent](#part-3-configuring-contract_agent)
+- [Part 4: Wiring risk_agent to Snowflake](#part-4-wiring-risk_agent-to-snowflake)
+- [Part 5: Connecting the OpenAI Chat Model to the New Agents](#part-5-connecting-the-openai-chat-model-to-the-new-agents)
+- [Part 6: Giving Every Agent a Shared Memory](#part-6-giving-every-agent-a-shared-memory)
+- [Part 7: Final Checklist](#part-7-final-checklist)
 
 ---
 
@@ -223,82 +222,7 @@ I am only able to assist with NDA, MSA, and Lease contract questions. Please ask
 
 ---
 
-## Part 2: Fixing the Query Writer Prompt
-
-The AI Node — Query Rewriter runs before any contract question reaches the orchestrator. Its job is to clean up the user's question so it retrieves better results. The original prompt had a habit of expanding scope: "What are the risks?" would be rewritten as "What are the risks, liabilities, obligations, and responsibilities?" — four topics instead of one. When that wider rewrite reaches the orchestrator, it can pull the routing decision in the wrong direction. The fix is simple: preserve the intent, never add to it.
-
-### Step 5: Replace the Query Rewriter System Prompt
-
-**What you're doing:** Replacing the existing prompt with one that keeps the rewrite narrow and faithful to the original question.
-
-**Action items:**
-
-1. Click on the **AI Node — Query Rewriter** node.
-
-![Screenshot placeholder — AI Node — Query Rewriter selected](images/10.png)
-
-2. Find the **System Message** field under Options. Delete the existing content and paste:
-
-```
-You are a query rewriting agent for a legal contract RAG system.
-
-Your job is ONLY to make the user's question clearer for retrieval.
-
-CRITICAL RULE:
-NEVER add new requirements, intents, topics, or questions that the user did not ask.
-
-Preserve the exact intent of the original question.
-
-Examples:
-
-Input:
-What are the risks in this NDA?
-
-Output:
-What are the risks in this NDA?
-
-DO NOT rewrite it as:
-"What are the risks, liabilities, obligations, and responsibilities..."
-
-Input:
-What is the termination date?
-
-Output:
-What is the termination date in the contract?
-
-Input:
-Who are the parties?
-
-Output:
-Who are the parties in the contract?
-
-Input:
-Is the termination clause risky?
-
-Output:
-Is the termination clause risky in the contract?
-
-RULES:
-
-- Keep risk-only questions risk-only.
-- Keep factual questions factual.
-- Do not add obligations.
-- Do not add liabilities.
-- Do not add responsibilities.
-- Do not add risk analysis unless the user asked for risk.
-- Preserve NDA, MSA, or Lease if mentioned.
-- Preserve important contract terminology.
-- Fix spelling and grammar only when necessary.
-- Output ONLY the rewritten question.
-```
-
-![Screenshot placeholder — Query Rewriter system prompt replaced](images/11.png)
-
-**Output:** The Query Rewriter now refines questions without changing their meaning or scope.
-
----
-
-## Part 3: Splitting the RAG Agent Into an Orchestrator and Two Specialists
+## Part 2: Splitting the RAG Agent Into an Orchestrator and Two Specialists
 
 In Lab 2.3, the AI Agent node (sitting after the Query Rewriter) did everything: it received the rewritten question, searched the vector store, and wrote the answer. That is a single-agent model — fine for factual retrieval, but it has no way to handle risk analysis, because risk data is in Snowflake and factual answers are in the vector store.
 
@@ -309,7 +233,7 @@ This section splits that one agent into three:
 
 The Orchestrator never answers questions itself. It only decides who does.
 
-### Step 6: Rename the Existing AI Agent Node
+### Step 5: Rename the Existing AI Agent Node
 
 **What you're doing:** Renaming the AI Agent node to `Contract Orchestrator` to reflect its new role as a router rather than a retriever.
 
@@ -325,7 +249,7 @@ The Orchestrator never answers questions itself. It only decides who does.
 
 ---
 
-### Step 7: Replace the Contract Orchestrator System Message
+### Step 6: Replace the Contract Orchestrator System Message
 
 **What you're doing:** Replacing the retrieval-focused system prompt with an orchestration prompt that routes contract questions to the right specialist.
 
@@ -515,32 +439,7 @@ Return ONLY the final user-facing JSON.
 
 ---
 
-### Step 8: Update the User Prompt
-
-**What you're doing:** Updating the User (Message) field so the Orchestrator receives both the original question and the rewritten version — the original for routing decisions, the rewrite for retrieval quality inside the specialist agents.
-
-**Action items:**
-
-1. Inside the `Contract Orchestrator` node, find the **Text** field (the User Message / Prompt field).
-2. Delete the existing content and paste:
-
-```
-Original question:
-{{ $('Webhook1').item.json.body.message }}
-
-Rewritten question:
-{{ $json.output }}
-```
-
-![Screenshot placeholder — Contract Orchestrator user prompt updated](images/14.png)
-
-> The routing decision is always based on the original question. The rewritten version is passed through as additional context for the specialist agents to use during retrieval.
-
-**Output:** The Orchestrator receives both the raw user question and the rewritten version on every run.
-
----
-
-### Step 9: Add contract_agent and risk_agent as Tools
+### Step 7: Add contract_agent and risk_agent as Tools
 
 **What you're doing:** Adding two sub-agent tool nodes inside the Contract Orchestrator.
 
@@ -562,11 +461,11 @@ Rewritten question:
 
 ---
 
-## Part 4: Configuring contract_agent
+## Part 3: Configuring contract_agent
 
 `contract_agent` answers factual questions about the uploaded contract by searching the vector store. The vector store you need — the retrieval-mode one labelled **Simple Vector Store1** in your workflow — is currently connected to the old AI Agent node (now renamed to Contract Orchestrator). You will move that connection here.
 
-### Step 10: Add the Description and System Message to contract_agent
+### Step 8: Add the Description and System Message to contract_agent
 
 **What you're doing:** Filling in the description and system prompt that tell the Orchestrator when to call this agent and what rules it operates under.
 
@@ -622,7 +521,7 @@ Rules for the format
 
 ---
 
-### Step 11: Move Simple Vector Store1 to contract_agent
+### Step 9: Move Simple Vector Store1 to contract_agent
 
 **What you're doing:** Disconnecting the retrieval vector store from the Contract Orchestrator and wiring it to `contract_agent` instead.
 
@@ -643,11 +542,11 @@ The Contract Orchestrator should now have no vector store in its tool slot. The 
 
 ---
 
-## Part 5: Wiring risk_agent to Snowflake
+## Part 4: Wiring risk_agent to Snowflake
 
 `risk_agent` answers questions about contract risks by querying the `CONTRACT_RISKS` table in Snowflake. It receives the contract type from the orchestrator, runs a SQL query filtered to that type, and returns results ordered by severity.
 
-### Step 12: Add the Description and System Message to risk_agent
+### Step 10: Add the Description and System Message to risk_agent
 
 **What you're doing:** Filling in the description and system prompt for `risk_agent`.
 
@@ -742,7 +641,7 @@ RULES:
 
 ---
 
-### Step 13: Attach Snowflake to risk_agent
+### Step 11: Attach Snowflake to risk_agent
 
 **What you're doing:** Connecting a Snowflake tool node to `risk_agent` so it can query the `CONTRACT_RISKS` table.
 
@@ -805,11 +704,11 @@ LIMIT 10;
 
 ---
 
-## Part 6: Connecting the OpenAI Chat Model to the New Agents
+## Part 5: Connecting the OpenAI Chat Model to the New Agents
 
 Your workflow already has a single **OpenAI Chat Model** node that powered the Lab 2.3 agents. Rather than creating new model nodes for each specialist, you connect that same existing node to all the new agents you have just added. One node, shared across the whole pipeline.
 
-### Step 14: Connect the Chat Model to generic_question_agent, contract_agent, and risk_agent
+### Step 12: Connect the Chat Model to generic_question_agent, contract_agent, and risk_agent
 
 **What you're doing:** Wiring the existing OpenAI Chat Model to the three new agent nodes.
 
@@ -831,11 +730,11 @@ Your workflow already has a single **OpenAI Chat Model** node that powered the L
 
 ---
 
-## Part 7: Giving Every Agent a Shared Memory
+## Part 6: Giving Every Agent a Shared Memory
 
 Without shared memory, each message is answered cold. The agent that handles message five has no idea what was said in messages one through four. Adding a single Simple Memory node and connecting it to all five agents gives the whole system a unified conversation history.
 
-### Step 15: Add a Simple Memory Node
+### Step 13: Add a Simple Memory Node
 
 **What you're doing:** Adding the memory node that all five agents will share.
 
@@ -859,7 +758,7 @@ memory
 
 ---
 
-### Step 16: Connect Memory to All Five Agents
+### Step 14: Connect Memory to All Five Agents
 
 **What you're doing:** Wiring the Simple Memory node to the memory input slot of every agent that needs conversation context.
 
@@ -883,7 +782,7 @@ The memory slot is separate from the tool slot and the main data input. It is ty
 
 ---
 
-## Part 8: Final Checklist
+## Part 7: Final Checklist
 
 Before running tests, verify every item below:
 
@@ -894,10 +793,8 @@ Before running tests, verify every item below:
 | `generic_question_agent` has description, system prompt, and MongoDB tool | ☐ |
 | MongoDB credential connected (Connection String type, database: `cohort-10`, collection: `testdataset`) | ☐ |
 | MongoDB Query field has the `$fromAI` expression | ☐ |
-| AI Node — Query Rewriter system prompt replaced | ☐ |
 | AI Agent node renamed to `Contract Orchestrator` | ☐ |
 | Contract Orchestrator system prompt replaced | ☐ |
-| Contract Orchestrator Text field updated (original + rewritten question) | ☐ |
 | `contract_agent` and `risk_agent` added as tools inside the Orchestrator | ☐ |
 | `contract_agent` has description and system prompt | ☐ |
 | Simple Vector Store1 moved from Orchestrator to `contract_agent` | ☐ |
