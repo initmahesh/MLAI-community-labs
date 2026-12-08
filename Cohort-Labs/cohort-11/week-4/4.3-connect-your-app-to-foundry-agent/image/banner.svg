@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="fo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="420" rx="20" fill="url(#bg)"/>
+
+  <text x="60" y="70" font-size="34" font-weight="700" fill="#ffffff">Add Your Foundry Agent to the App</text>
+  <text x="60" y="104" font-size="20" fill="#a5b4fc">Let the user choose who answers: n8n Agent or Foundry Agent</text>
+
+  <!-- App card -->
+  <rect x="60" y="150" width="340" height="220" rx="14" fill="#ffffff"/>
+  <text x="84" y="184" font-size="18" font-weight="700" fill="#0f172a">contract-review-app</text>
+  <rect x="84" y="200" width="292" height="34" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="98" y="222" font-size="15" fill="#334155">What is the name of this contract?</text>
+  <text x="84" y="262" font-size="13" fill="#64748b">Answer with</text>
+  <rect x="84" y="270" width="190" height="34" rx="8" fill="#ffffff" stroke="#6366f1" stroke-width="2"/>
+  <text x="98" y="292" font-size="15" font-weight="600" fill="#4338ca">Foundry Agent</text>
+  <text x="256" y="292" font-size="14" fill="#4338ca">▾</text>
+  <rect x="84" y="318" width="292" height="36" rx="8" fill="#eef2ff"/>
+  <text x="98" y="341" font-size="14" fill="#312e81">▸ Trace · model · latency · tokens</text>
+
+  <!-- Arrows -->
+  <path d="M400 230 C 470 230, 480 170, 560 170" stroke="#94a3b8" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+  <path d="M400 290 C 470 290, 480 330, 560 330" stroke="#94a3b8" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+
+  <!-- n8n -->
+  <rect x="560" y="130" width="280" height="80" rx="14" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+  <text x="584" y="165" font-size="22" font-weight="700" fill="#ffffff">n8n Agent</text>
+  <text x="584" y="193" font-size="15" fill="#cbd5e1">Webhook · RAG workflow</text>
+
+  <!-- Foundry -->
+  <rect x="560" y="290" width="280" height="80" rx="14" fill="url(#fo)"/>
+  <text x="584" y="325" font-size="22" font-weight="700" fill="#ffffff">Foundry Agent</text>
+  <text x="584" y="353" font-size="15" fill="#e0e7ff">Azure endpoint · API key · model</text>
+
+  <!-- Answer -->
+  <path d="M840 170 C 890 170, 890 230, 930 245" stroke="#94a3b8" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+  <path d="M840 330 C 890 330, 890 270, 930 255" stroke="#94a3b8" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+  <rect x="930" y="195" width="210" height="110" rx="14" fill="#052e16" stroke="#22c55e" stroke-width="2"/>
+  <text x="954" y="232" font-size="20" font-weight="700" fill="#86efac">Answer</text>
+  <text x="954" y="260" font-size="15" fill="#bbf7d0">response + citation</text>
+  <text x="954" y="284" font-size="15" fill="#bbf7d0">+ reasoning</text>
+</svg>
