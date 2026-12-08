@@ -295,7 +295,7 @@ Before you configure the run, Foundry will ask what you are evaluating — an **
 
    ![image](./assets/19.png)
 
-2. Select the **model** you want to use as the evaluator (this is the judge model, not your agent). Choose a capable model available in your Foundry project — GPT-4o is a reliable default if available.
+2. Select the **model** you want to use as the evaluator (this is the judge model, not your agent). Choose a capable model available in your Foundry project — **gpt-4.1-mini** is a reliable default if available.
 
 ![image](./assets/20.png)
 
@@ -334,7 +334,7 @@ Before you configure the run, Foundry will ask what you are evaluating — an **
 **Action items**:
 
 1. When prompted for scope, select **Individual Turns**, same as before.
-2. Select **GPT-5** as the model you want to use as the evaluator, instead of GPT-4o.
+2. Select **GPT-5** as the model you want to use as the evaluator, instead of gpt-4.1-mini.
 
 ![image](./assets/27.png)
 
