@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 780" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#E6E9EF"/></pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.35" r="0.6">
+      <stop offset="0" stop-color="#22C55E" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#22C55E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mcp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4ADE80"/>
+      <stop offset="1" stop-color="#16A34A"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="135%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="780" fill="#FFFFFF"/>
+  <rect width="1600" height="780" fill="url(#dots)"/>
+  <rect width="1600" height="780" fill="url(#glow)"/>
+
+  <!-- sparkles -->
+  <g fill="#0B0B0B">
+    <path d="M110 120 l8 -26 l8 26 l26 8 l-26 8 l-8 26 l-8 -26 l-26 -8 z" transform="scale(0.9) translate(10 10)"/>
+    <path d="M1520 700 l6 -20 l6 20 l20 6 l-20 6 l-6 20 l-6 -20 l-20 -6 z"/>
+    <path d="M1380 110 l5 -16 l5 16 l16 5 l-16 5 l-5 16 l-5 -16 l-16 -5 z"/>
+    <circle cx="210" cy="640" r="4"/>
+    <circle cx="1500" cy="330" r="3"/>
+    
+  </g>
+
+  <!-- title: ElevenLabs MCP -->
+  <g transform="translate(0 0)">
+    <rect x="262" y="196" width="22" height="104" rx="4" fill="#0B0B0B"/>
+    <rect x="298" y="196" width="22" height="104" rx="4" fill="#0B0B0B"/>
+    <text x="342" y="296" font-size="128" font-weight="800" fill="#0B0B0B" letter-spacing="-3">ElevenLabs</text>
+    <text x="1070" y="296" font-size="128" font-weight="900" fill="url(#mcp)" stroke="#14532D" stroke-width="3" letter-spacing="2" font-family="'SF Mono', Menlo, Consolas, monospace">MCP</text>
+  </g>
+
+  <text x="800" y="372" text-anchor="middle" font-size="38" font-weight="500" fill="#475569">Voice AI Agent with n8n and Supabase</text>
+
+  <!-- Part 1 -->
+  <g filter="url(#sh)">
+    <rect x="150" y="440" width="610" height="210" rx="26" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  </g>
+  <rect x="190" y="476" width="130" height="42" rx="21" fill="#DCFCE7"/>
+  <text x="255" y="505" text-anchor="middle" font-size="22" font-weight="800" fill="#15803D" letter-spacing="2">PART 1</text>
+  <text x="190" y="580" font-size="44" font-weight="800" fill="#0F172A">Build the Voice Agent</text>
+  <text x="190" y="624" font-size="26" fill="#64748B">Supabase  ·  n8n MCP server  ·  ElevenLabs</text>
+
+  <!-- connector -->
+  <circle cx="800" cy="545" r="26" fill="#0B0B0B"/>
+  <path d="M790 545 H810 M803 536 L812 545 L803 554" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Part 2 -->
+  <g filter="url(#sh)">
+    <rect x="840" y="440" width="610" height="210" rx="26" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  </g>
+  <rect x="880" y="476" width="130" height="42" rx="21" fill="#E0E7FF"/>
+  <text x="945" y="505" text-anchor="middle" font-size="22" font-weight="800" fill="#4338CA" letter-spacing="2">PART 2</text>
+  <text x="880" y="580" font-size="44" font-weight="800" fill="#0F172A">Integrate Your n8n Flow</text>
+  <text x="880" y="624" font-size="26" fill="#64748B">with Claude Code as a custom connector</text>
+</svg>
