@@ -29,3 +29,9 @@ Before you can connect a second agent to your app, you need to know how a single
 Your `contract-review-app` has only ever talked to your n8n workflow, and the Foundry agent from Lab 4.2 has no way to reach it. You'll collect your Azure key, endpoint and model name, then paste one prompt into Claude Code that connects the app to Foundry and adds an **agent selector** to the chat, so the user decides whether the n8n Agent or the Foundry Agent answers each question. You'll test both agents, read the **Trace** under each Foundry answer (model, latency and token usage), and push the code to GitHub — all without opening a terminal.
 
 ---
+
+### [Lab 4.4 — Build a Voice AI Agent with MCP, n8n, Supabase & ElevenLabs](./4.4-voice-agent-mcp-n8n-supabase-elevenlabs/Readme.md)
+
+So far your agents have answered in text. Here you give one a voice, and learn **MCP (Model Context Protocol)** along the way. You'll store contract key terms in a Supabase database, expose them as an MCP server with n8n's MCP Server Trigger, and connect that server to a conversational ElevenLabs agent that you can call and talk to. You'll then plug the same n8n MCP server into Claude as a custom connector, so one workflow serves both a voice interface and a chat interface.
+
+---
