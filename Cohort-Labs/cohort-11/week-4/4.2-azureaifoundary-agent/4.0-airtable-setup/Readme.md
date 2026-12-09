@@ -75,7 +75,23 @@ After you click, Airtable may show a prompt: **"Start your Airtable journey with
 
 ---
 
-## Step 4 — Rename the Base
+## Step 4 — Click "+ Create"
+
+From your Airtable workspace, click **"+ Create"** (the blue button at the bottom left, or the one in the middle of the empty workspace).
+
+![Click Create](./images/create-button.png)
+
+---
+
+## Step 5 — Select "Build an app on your own"
+
+When asked **"How do you want to start?"**, choose **"Build an app on your own"** (start with a blank app) instead of "Build an app with Omni".
+
+![Build an app on your own](./images/build-app-on-your-own.png)
+
+---
+
+## Step 6 — Rename the Base
 
 At the top of the screen you will see the base name (it defaults to something like "Untitled Base").
 
@@ -87,7 +103,7 @@ At the top of the screen you will see the base name (it defaults to something li
 
 ---
 
-## Step 5 — Configure the Contract Table Fields
+## Step 7 — Configure the Contract Table Fields
 
 Your table currently has a generic **Name** column and some empty extras. You will replace them with five contract-specific fields.
 
@@ -125,33 +141,33 @@ If your table has extra columns you do not need:
 
 ---
 
-## Step 6 — Open the Builder Hub
+## Step 8 — Open the Builder Hub
 
 In the left sidebar, click **"Builder Hub"**.
 
-![Builder Hub](./images/13.png)
+![Builder Hub](./images/builder-hub-personal-access-tokens.png)
 
 ---
 
-## Step 7 — Open Personal Access Tokens
+## Step 9 — Open Personal Access Tokens
 
 Inside Builder Hub:
 
 1. Click **"Personal access tokens"**
 
-![Personal Access Tokens](./images/14.png)
+![Personal Access Tokens](./images/builder-hub-personal-access-tokens.png)
 
 ---
 
-## Step 8 — Create a New Token
+## Step 10 — Create a New Token
 
-1. Click **"Create new token"**
+1. Click **"Create token"**
 
-![Create New Token](./images/15.png)
+![Create New Token](./images/builder-hub-personal-access-tokens.png)
 
 2. Give your token a name — for example: `cohort-10-token`
 
-## Step 9 — Set Token Scopes and Access
+## Step 11 — Set Token Scopes and Access
 
 You need to give this token full access to your base and all available operations.
 
@@ -169,7 +185,7 @@ You need to give this token full access to your base and all available operation
 
 ---
 
-## Step 10 — Copy and Save Your Token
+## Step 12 — Copy and Save Your Token
 
 1. Click **"Create token"**
 

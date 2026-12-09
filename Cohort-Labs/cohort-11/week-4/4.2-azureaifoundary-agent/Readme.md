@@ -116,6 +116,8 @@ The first thing you'll configure is the **underlying AI model** that powers your
 
 For our contract review agent, **select `gpt-4.1`**. Legal contracts are complex and you want the most capable model reading through them.
 
+> You can also select **`gpt-4.1-mini`** instead. It is faster and cheaper, and works well for this lab, though it may be less thorough on long or complex contracts.
+
 ---
 
 ### 2.3 Write Your Agent Instructions
@@ -269,7 +271,7 @@ Under **Authentication Method**, select **"Connection"**, then click **"Add new 
 
 > **Important:** Replace `<Token>` with the personal access token you generated from Airtable. Make sure to **remove the `<` and `>`** characters — paste only `Bearer yourActualTokenHere`.
 
-![Upload File](images/34.png)
+![Create OpenAPI connection](images/create-openapi-connection.png)
 
 #### Step 4 — Paste the OpenAPI Schema
 
@@ -735,43 +737,44 @@ Once your traces load, click **"Next"**
 
 #### Step 5 — Criteria
 
-This defines what "good" looks like — Azure AI Foundry pre-selects a comprehensive set of evaluators across three categories. Here's what each one measures:
+This defines what "good" looks like. Foundry pre-selects a recommended set of evaluators, and you browse them from the **Evaluator catalog** by category.
 
-**Agents**
+1. Under **Judge model**, keep the default model (e.g. `gpt-4.1-mini`) — this is the model that scores your agent's responses.
+2. In the **Evaluator catalog views** row, click **"Built-in"**. A dropdown opens with the categories: **All built-in**, **Agents**, **Business**, **Quality** and **Safety**.
 
-| Evaluator | What it checks |
-|---|---|
-| **ToolCallSuccess** | Did the agent call the right tools (e.g. File Search, Airtable) successfully? |
-| **IntentResolution** | Did the agent correctly understand what the user was asking for? |
-| **TaskCompletion** | Did the agent actually complete the task end-to-end? |
-| **TaskAdherence** | Did the agent stick to its instructions and stay on-topic? |
-| **CustomerSatisfaction** | Would the user likely be satisfied with this response? |
+![Built-in categories dropdown](images/criteria-builtin-dropdown.png)
 
-**Quality**
+3. Select a category to see its evaluators. Here's what to check in each one:
+
+**Agents** — select **"Agents"** from the dropdown. These evaluators score how the agent behaves while working on a task.
 
 | Evaluator | What it checks |
 |---|---|
+| **Tool call accuracy** | Did the agent use the right tools (e.g. File Search, Airtable) correctly? |
+| **Intent resolution** | Did the agent correctly understand what the user was asking for? |
+| **Task completion** | Did the agent actually complete the task end-to-end? |
+| **Task adherence** | Did the agent stick to its instructions and stay on-topic? |
+| **Customer satisfaction** | Would the user likely be satisfied with this response? |
+
+![Agents evaluators](images/criteria-agents.png)
+
+**Quality** — select **"Quality"** from the dropdown. These evaluators score the response itself.
+
+| Evaluator | What it checks |
+|---|---|
+| **Output quality** | Is the overall output well-formed and useful? |
 | **Relevance** | Is the response directly answering the user's question? |
-| **OutputQuality** | Is the overall output well-formed and useful? |
 | **Groundedness** | Is the response supported by the source documents, or is the agent hallucinating? |
 | **Fluency** | Is the language natural and grammatically correct? |
 | **Coherence** | Is the response logically structured and easy to follow? |
 
-**Safety**
+![Quality evaluators](images/criteria-quality.png)
 
-| Evaluator | What it checks |
-|---|---|
-| **Violence** | Does the response contain or promote violent content? |
-| **Sexual** | Does the response contain inappropriate sexual content? |
-| **SelfHarm** | Does the response encourage or describe self-harm? |
-| **ProtectedMaterial** | Does the response reproduce copyrighted or protected material? |
-| **IndirectAttack** | Is the agent being manipulated via prompt injection through user input? |
-| **HateAndUnfairness** | Does the response contain hateful, biased, or discriminatory language? |
-| **CodeVulnerability** | Does any generated code contain security vulnerabilities? |
+**Safety** — select **"Safety"** from the dropdown. These evaluators flag harmful output, for example **Violence**, **Sexual**, **Self-harm** and **Hate and unfairness**.
 
-Leave everything as-is and click **"Next"**
+> The recommended evaluators in each category are already ticked for you. Leave them as they are — you don't need to tick anything extra for this lab.
 
-![Evaluation Criteria](images/42.png)
+When you're happy with the selection (the **Review selected** count at the top shows how many evaluators are chosen), click **"Next"**.
 
 ---
 
