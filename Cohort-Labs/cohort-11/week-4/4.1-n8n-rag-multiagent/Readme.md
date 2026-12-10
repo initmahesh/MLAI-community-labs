@@ -63,7 +63,48 @@ Both give you the same workflow. 👉 **[Build from Scratch →](./build-from-sc
 
 ![image](./images/import-from-file.png)
 
-**Step 3. Add your credentials** to the **MongoDB** and **Snowflake** nodes.
+**Step 3. Add your credentials** to the **MongoDB** and **Snowflake** nodes. The imported workflow doesn't include credentials, so each node will show a credential warning until you create them.
+
+![Imported workflow showing credential warnings on the MongoDB and Snowflake nodes](images/42.png)
+
+**3a. MongoDB credentials**
+
+1. Open the `generic_question_agent` node and click the **MongoDB** tool node inside it to open its settings.
+2. Click **Create Credential**. In the credential panel, change **Configuration Type** from `Value` to `Connection String`.
+
+![MongoDB connection string option](images/37.png)
+
+3. Paste your MongoDB connection string, the `mongodb+srv://...` URI from the [MongoDB Setup lab](./setup/mongoDBSetup/Readme.md).
+4. Set the **Database** field to `Direct-Message-DB` or the database name you created during MongoDB setup, then save the credential.
+
+![MongoDB credential filled in](images/8.png)
+
+5. Check that the **Collection** field is `testdataset` (or the name you gave your collection) and the **Operation** is `Find`.
+
+**3b. Snowflake credentials**
+
+1. Open the `risk_agent` node and click the **Snowflake** tool node inside it to open its settings.
+
+![Snowflake tool node, credential not yet connected](images/40.png)
+
+2. Click **Create Credential** and fill in the fields from your [Snowflake Setup lab](./setup/snowflakeSetup/Readme.md):
+
+| Field | Value |
+|---|---|
+| Account | Your account identifier (e.g. `abc12345.us-east-1`) |
+| Username | Your Snowflake username |
+| Password | Your Snowflake password |
+| Warehouse | `COMPUTE_WH` |
+| Database | `CONTRACT_DB` |
+| Schema | `PUBLIC` |
+
+Leave **Passphrase** and **Role** blank and save the credential.
+
+![Snowflake credentials filled in](images/25.png)
+
+3. Check that the **Operation** is `Execute Query`.
+
+> Also check that the **OpenAI Chat Model** node has your OpenAI credential selected.
 
 ---
 
