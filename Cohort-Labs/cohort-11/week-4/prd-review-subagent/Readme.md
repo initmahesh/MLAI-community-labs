@@ -8,11 +8,10 @@
 - [Prerequisites](#prerequisites)
 - [Problem](#problem)
 - [Solution: A Skill with a Team of Agents](#solution-a-skill-with-a-team-of-agents)
-- [Part 1: What Is an Agent, and How to Build One](#part-1-what-is-an-agent-and-how-to-build-one)
-- [Part 2: What Is a Skill, and How to Build One](#part-2-what-is-a-skill-and-how-to-build-one)
-- [Part 3: Get Your PRD Review Board](#part-3-get-your-prd-review-board)
-- [Part 4: What You Just Built](#part-4-what-you-just-built)
-- [Part 5: Test the Skill](#part-5-test-the-skill)
+- [Part 1: Build Your First Agent](#part-1-build-your-first-agent)
+- [Part 2: Skills: Tell Your Agents How to Work](#part-2-skills-tell-your-agents-how-to-work)
+- [Part 3: Inside the Board: How the Skill Runs Your Agents](#part-3-inside-the-board-how-the-skill-runs-your-agents)
+- [Part 4: Test the Skill](#part-4-test-the-skill)
 - [What You Learned](#what-you-learned)
 
 ---
@@ -31,7 +30,7 @@ In this lab you will do it differently. You will first learn what an **agent** a
 
 ✅ **A PRD to review.** Any PRD you have written (or a sample one) as a file or as text you can paste.
 
-✅ **The ready-made skill file (for the import path in Part 3).** Download it here:
+✅ **The ready-made skill file (for the import path in Part 2).** Download it here:
 
 👉 [Download prd-review-board.skill](https://pragyaallc-my.sharepoint.com/:u:/g/personal/anushka_srivastava_legalgraph_ai/IQBWg6nKaSeYR6uGImaRTzZyAT-vVGsz8UU0cixWBPnvmWY?e=zescpc)
 
@@ -49,34 +48,31 @@ The trouble is that "review" can mean many things. Can we build it? How can it f
 
 ## Solution: A Skill with a Team of Agents
 
-Before we build anything, let's answer one question: **why not just ask Claude to do the whole review in one chat?**
+![architecture](./images/architecture.svg)
 
-### The problem with one chat
+### What is an agent?
 
-Right now, when you talk to Claude, you are talking to **one general-purpose assistant**. It can do anything, but it keeps everything in one place: your messages, every file it reads, every answer it gives, all in one **context**.
+An **agent** (Claude Code also calls it a **subagent**) is a specialist helper with its own job and its own rules, written in a plain text file. Claude hands it one piece of work, the agent does only that in its own separate workspace, and sends back a short report. Your main chat stays clean, and because every agent works on its own, several can run **at the same time**.
 
-Now imagine reviewing a 20-page PRD in that one chat. Claude reads it, checks if it can be built, then how it can fail, then the launch plan, then the metrics. Three things go wrong:
+### The five agents in this lab
 
-- **It gets crowded.** By the time Claude reaches the metrics, the chat is full of its own earlier notes. The more that piles up, the more it costs and the easier it is to lose a detail.
-- **The opinions blur.** What it concluded about the engineering colours how it judges the launch. You don't get four fresh looks, you get one look repeated.
-- **It can reach for anything.** It has all its tools available, so it might edit a file or search the web when all you wanted was a read.
+| Agent | Question it answers | What it does |
+|-------|---------------------|--------------|
+| **Engineer**  | Can we build it? | Checks that requirements are specific enough to build and test, and that data, dependencies, performance and integrations are named. |
+| **Quality and Safety** | How can it fail? | Looks for missing error states, fallbacks, privacy and security rules, misuse, risky AI output and a way to roll back. |
+| **Launch** | Who is it for? | Checks the target user, evidence of the problem, rollout plan, other teams involved, communication and support after launch. |
+| **Metrics** | How will we know it worked? | Checks for success metrics with a baseline, a target and a time frame, and for claims with no evidence behind them. |
+| **Lead** | Is the work correct? | Never reviews the PRD. Checks that every quote is real, removes anything outside a reviewer's lane, merges duplicates, ranks the gaps and runs QA. |
 
-### The fix: an agent
+Each reviewer only does its own job and never sees another reviewer's work. That is what gives you four independent opinions on every PRD.
 
-An **agent** (Claude Code also calls it a **subagent**) is a separate assistant with its own name, its own job and its own rules. You or a skill hands it a piece of work, and the agent does only that piece and reports back.
+**Let's build one for ourselves and see how an agent actually works.**
 
-Think of it like hiring a **specialist for one task**. You hand them the document and a one-page brief, they go into a separate room, do the work, and come back with a short report. You never see their scribbles, and they never see your inbox.
+---
 
-An agent is just a **text file**, and that setup gives you four things:
+## Part 1: Build Your First Agent
 
-| Property | What it means | Why it helps |
-|----------|---------------|--------------|
-| **Its own context** | It starts with an empty workspace. | It reads the whole 20-page PRD in its own space. Only the short report comes back, so your chat stays small and cheap. |
-| **Only what you hand it** | It gets the task and its own rules, nothing else. | It can't be swayed by the other reviewers or your earlier chat, so each opinion is independent. |
-| **Only the tools you list** | The file says `tools: Read`. | It can read and nothing else. It can't edit, browse or wander off, so it stays on the job. |
-| **Rules written in a file** | The file holds the job, return format and guardrails. | It behaves the same way every run, without you repeating "stay in your lane" every time. |
-
-And because every agent has its own context, several can run **at the same time**. Four reviewers can read the same PRD side by side instead of one after another.
+We will build the **Engineer**, the first agent in the table.
 
 ### What is inside an agent file
 
@@ -105,7 +101,7 @@ Behavior, return format and guardrails go here, in plain English.
 | Body | Return format | Exactly what it sends back, so the reader knows where everything is. |
 | Body | Guardrails | What it must never do. |
 
-### Build your first agent: the Engineer
+### Create the agent
 
 You don't have to write the file by hand. Ask Claude Code to create it for you.
 
@@ -122,7 +118,7 @@ You don't have to write the file by hand. Ask Claude Code to create it for you.
 
 **Step 2: Create the agent.**
 
-Paste this prompt and send it:
+Agents live in `.claude/agents/` inside your lab folder. Paste this prompt and send it:
 
 ```
 Create a project-level subagent at `.claude/agents/prd-engineer-reviewer.md`.
@@ -202,7 +198,7 @@ When it finishes, look at the screen in two halves.
 
 ![image](./images/13.png)
 
-This is the idea from earlier, now on your screen. The agent did the reading and the thinking in its own context, and only the result reached your main chat.
+This is the idea of an agent, now on your screen. The agent did the reading and the thinking in its own context, and only the result reached your main chat.
 
 That is a complete agent. It does one job, and nothing else.
 
@@ -210,15 +206,15 @@ That is a complete agent. It does one job, and nothing else.
 
 ---
 
-## Part 2: What Is a Skill
+## Part 2: Skills: Tell Your Agents How to Work
 
-One agent gives you one specialist. But a real review needs several, running in the right order, with their work combined at the end. Something has to manage that. That something is a **skill**.
+You now have one working agent, the Engineer. The full board needs four reviewers and a Lead, so the next step is to build the rest of the team. But a team of agents also needs direction: which agents to call, whether together or one by one, what to give each of them, and what to do with their reports. If you type those instructions again for every review, you will eventually leave a step out.
 
-A **skill** is a set of written instructions that Claude follows when you ask for a certain kind of job. You write down what the job is, which steps to follow, and what Claude must never do. Claude reads the skill's description, and when your request matches, it follows the skill.
+A **skill** solves this. It is those instructions written down once, in a file. Claude reads the skill's description, and whenever your request matches, it follows the same steps in the same order, every time. A skill can call agents, so it acts as the manager of your team.
 
 ### What is inside SKILL.md
 
-`SKILL.md` has two parts.
+`SKILL.md` has two parts, just like an agent file.
 
 **1. A header**:
 
@@ -240,51 +236,13 @@ The `description` matters most. It's how Claude decides when to use the skill, s
 - **Exact outputs,** like "finish with at most three lines: the link, the QA result, the top three fixes".
 - **Guardrails:** a short list of what Claude must **never** do.
 
-A skill can also carry extra files next to `SKILL.md`, such as an `agents/` folder. The skill reads them when it needs them.
-
-### Build a skill
-
-Let's connect the agent you just built to a skill. In the same session, send this:
-
-```
-Create a project skill called prd-quick-review in .claude/skills/prd-quick-review/SKILL.md.
-
-When I paste a PRD and ask for a quick review, the skill should:
-1. Check that a PRD was pasted and is at least 150 words. If not, ask once for it and stop.
-2. Call the prd-engineer-reviewer agent with the PRD text.
-3. Reply with the agent's findings as a short list, High severity first.
-
-Guardrails: never review the PRD yourself, never approve a launch, never rewrite the PRD.
-Write a good description so the skill triggers on "quick review of this PRD".
-```
-
-Claude writes the `SKILL.md`. Open the side panel, click **Files**, then open `.claude`, `skills` and `prd-quick-review` to find it. Read it. You'll see a header with a description, and a body with steps and guardrails. There is no code anywhere.
-
-![image](./images/14.png)
-
-### Try it
-
-Start a **new session** (a fresh session is what makes Claude pick up a new skill), paste your PRD and type:
-
-```
-/prd-quick-review Run a quick review of this PRD.
-```
-
-The skill starts and hands your PRD to the `prd-engineer-reviewer` agent. You'll see **1 subagent working**, and on the right you can watch the agent read the PRD page by page. The skill itself reviews nothing.
-
-![image](./images/15.png)
-
-You've now built an agent and a skill, and the skill used the agent. The next step is the same idea at a bigger scale.
-
 > **Tip:** you don't have to write a skill by hand. Describe the job and the steps you follow today, ask Claude to create the skill, then read it and edit what it writes.
 
----
+### Build the PRD Review Board
 
-## Part 3: Get Your PRD Review Board
+Now let's make a skill that manages our agents. It will tell Claude which agents to call, in what order, what to hand each one, and what to do with their reports, so you never have to explain it again.
 
-Now you'll get the full board: **four specialist agents, a Lead, and the skill that runs them**.
-
-### Two Ways to Get It
+#### Two Ways to Get It
 
 | | **Import the Skill** | **Build from Scratch** |
 |---|---|---|
@@ -293,10 +251,10 @@ Now you'll get the full board: **four specialist agents, a Lead, and the skill t
 
 Both give you the same board. Pick one:
 
-- **Short on time?** Follow [Path 1: Import the Skill](#path-1-import-the-skill), then go straight to [Part 5: Test the Skill](#part-5-test-the-skill).
+- **Short on time?** Follow [Path 1: Import the Skill](#path-1-import-the-skill), then go straight to [Part 4: Test the Skill](#part-4-test-the-skill).
 - **First time?** Go to [Path 2: Build from Scratch](#path-2-build-from-scratch). Writing down the agents, steps and guardrails yourself is how it really sinks in.
 
-### Path 1: Import the Skill
+#### Path 1: Import the Skill
 
 1. Open **Claude Code Desktop** and click **Plugins**.
 2. Click **Add**, then choose **Add plugins**.
@@ -307,11 +265,11 @@ Both give you the same board. Pick one:
 
 ![image](./images/2.png)
 
-That's it. **Skip Path 2** and go straight to 👉 [Part 5: Test the Skill](#part-5-test-the-skill). You can read [Part 4](#part-4-what-you-just-built) afterwards to see what is inside the skill you uploaded.
+That's it. **Skip Path 2** and go straight to 👉 [Part 4: Test the Skill](#part-4-test-the-skill). You can read [Part 3](#part-3-inside-the-board-how-the-skill-runs-your-agents) afterwards to see what is inside the skill you uploaded.
 
-### Path 2: Build from Scratch
+#### Path 2: Build from Scratch
 
-Start a **new session** in your `prd-review` folder and paste the prompt below. Claude will create every file for you. When it's done, move on to [Part 4](#part-4-what-you-just-built) and then [Part 5: Test the Skill](#part-5-test-the-skill).
+This prompt makes one skill that contains the agents and a `SKILL.md` to manage them. Start a **new session** in your `prd-review` folder and paste the prompt below. Claude will create every file for you. When it's done, move on to [Part 3](#part-3-inside-the-board-how-the-skill-runs-your-agents) and then [Part 4: Test the Skill](#part-4-test-the-skill).
 
 ````
 Create a project skill called prd-review-board in .claude/skills/prd-review-board/.
@@ -460,9 +418,9 @@ Read `SKILL.md` once, top to bottom. If a step is missing or reads wrong, tell C
 
 ---
 
-## Part 4: What You Just Built
+## Part 3: Inside the Board: How the Skill Runs Your Agents
 
-The **PRD Review Board** skill does exactly that. It splits the review into four questions, gives each one to its own agent, and adds a fifth agent to check and merge their work.
+The **PRD Review Board** skill is the architecture from the top of this lab, now real: it splits the review into four questions, gives each one to its own agent, and adds a fifth agent to check and merge their work.
 
 ### The structure of the skill
 
@@ -479,18 +437,6 @@ prd-review-board/
 
 `SKILL.md` is the one that matters most. It's the **orchestrator**: it never reviews anything, it decides who reviews and in what order. The five files in `agents/` are the team it manages.
 
-### The five agents
-
-| Agent | Question it answers | What it does |
-|-------|---------------------|--------------|
-| **Engineer** 🔵 | Can we build it? | Checks that requirements are specific enough to build and test, and that data, dependencies, performance and integrations are named. |
-| **Quality and Safety** 🔴 | How can it fail? | Looks for missing error states, fallbacks, privacy and security rules, misuse, risky AI output and a way to roll back. |
-| **Launch** 🟢 | Who is it for? | Checks the target user, evidence of the problem, rollout plan, other teams involved, communication and support after launch. |
-| **Metrics** 🟠 | How will we know it worked? | Checks for success metrics with a baseline, a target and a time frame, and for claims with no evidence behind them. |
-| **Lead** 🟣 | Is the work correct? | Never reviews the PRD. Checks that every quote is real, removes anything outside a reviewer's lane, merges duplicates, ranks the gaps and runs QA. |
-
-Each reviewer only does its own job and never sees another reviewer's work. That's what gives you structure, and a second opinion on every PRD.
-
 ### How they work together
 
 Inside `SKILL.md`, the work is a numbered list of steps. Claude runs them in order without asking you anything.
@@ -504,21 +450,6 @@ Inside `SKILL.md`, the work is a numbered list of steps. Claude runs them in ord
 | **Step 4: Build the page** | Publishes one Artifact page with the ranked gaps and each agent's own review. |
 | **Step 5: Reply** | Three lines: the link, the QA result, the top three fixes. |
 
-```
-          PRD
-           │
-   ┌───────┼───────┬────────┐
-   ▼       ▼       ▼        ▼
-Engineer Quality  Launch  Metrics      ← Step 2: four reviewers at the same time
-   │       │       │        │
-   └───────┴───┬───┴────────┘
-               ▼
-             Lead                       ← Step 3: checks and merges their work
-               │
-               ▼
-        Artifact page                   ← Step 4: one ranked list of gaps
-```
-
 Put simply:
 
 1. **The skill is the manager.** It receives your PRD and decides the order of work. It never reviews anything.
@@ -528,13 +459,13 @@ Put simply:
 
 ---
 
-## Part 5: Test the Skill
+## Part 4: Test the Skill
 
 Now let's see it work. We'll call the skill with your own PRD and watch the agents run.
 
 ### 1. Load the skill
 
-Whichever path you took in Part 3, open a **new session**: click **+ New** (plus new). A fresh session is what makes Claude pick up the skill. If you built it from scratch, make sure the session is in your `prd-review` folder.
+Whichever path you took in Part 2, open a **new session**: click **+ New** (plus new). A fresh session is what makes Claude pick up the skill. If you built it from scratch, make sure the session is in your `prd-review` folder.
 
 ### 2. Call the skill with the PRD
 
