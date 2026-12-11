@@ -20,7 +20,7 @@
 
 In Week 4 you built a Contract Review Agent in Azure AI Foundry and connected it to your web application. People can open the app, upload a contract, and ask questions. That's a real, working product.
 
-You also set up **continuous evaluation** (Lab 4.2), so Foundry scores your agent's real conversations on quality criteria such as relevance, coherence and task adherence. Evaluation answers the question *"how well is my agent doing?"* and it flags where the answers fall short.
+You also set up **continuous evaluation** (Lab 4.2.1), so Foundry scores your agent's real conversations on quality criteria such as relevance, coherence and task adherence. Evaluation answers the question *"how well is my agent doing?"* and it flags where the answers fall short.
 
 But an evaluation only **finds** the problem. It doesn't fix it. When the scores or the traces show your agent over-answering, or drifting from what the user actually asked, you have to decide what to change.
 

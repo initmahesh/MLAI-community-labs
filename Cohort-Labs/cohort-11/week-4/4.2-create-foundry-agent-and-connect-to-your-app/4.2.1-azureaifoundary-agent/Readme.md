@@ -852,6 +852,6 @@ Congratulations — here's a recap of everything you accomplished:
 
 ## Next Lesson
 
-Ready to go deeper? Learn how to stress-test your agent for safety vulnerabilities using Azure AI Foundry's built-in Red Teaming tools.
+Your agent is built, published and monitored. Next, connect it to your app so users can choose which agent answers.
 
-**[→ Red Teaming Your AI Agent](./redteaming.md)**
+**[→ Lesson 4.2.2: Add Your Foundry Agent to the App and Choose Who Answers](../4.2.2-connect-your-app-to-foundry-agent/Readme.md)**

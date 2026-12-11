@@ -37,5 +37,5 @@ Fine-tune an open-source model with parameter-efficient techniques (LoRA and 4-b
 
 ## Before You Start
 
-- A working **Azure AI Foundry agent** from [Week 4](../week-4/Readme.md) (Lab 4.2) is required for Lab 5.1 Lesson 4 and Lab 5.2.
+- A working **Azure AI Foundry agent** from [Week 4](../week-4/Readme.md) (Lab 4.2.1) is required for Lab 5.1 Lesson 4 and Lab 5.2.
 - The Colab bonus lab needs a Google account for Colab.

@@ -18,15 +18,15 @@ You pick up the Agentic RAG workflow from Lab 2.2 and extend it into a full mult
 
 ---
 
-### [Lab 4.2 — Build, Deploy & Evaluate Your First AI Agent in Azure AI Foundry](./4.2-azureaifoundary-agent/Readme.md)
+### [Lab 4.2.1 — Build, Deploy & Evaluate Your First AI Agent in Azure AI Foundry](./4.2-create-foundry-agent-and-connect-to-your-app/4.2.1-azureaifoundary-agent/Readme.md)
 
 Before you can connect a second agent to your app, you need to know how a single agent works inside Azure AI Foundry. You'll build a Contract Review Agent, give it tools (including your Airtable CRM data) and memory, set guardrails, publish it to Microsoft Teams, then monitor it and set up continuous evaluation — all without writing a line of code. This is the agent the rest of Week 4 builds on.
 
 ---
 
-### [Lab 4.3 — Add Your Foundry Agent to the App and Choose Who Answers](./4.3-connect-your-app-to-foundry-agent/Readme.md)
+### [Lab 4.2.2 — Add Your Foundry Agent to the App and Choose Who Answers](./4.2-create-foundry-agent-and-connect-to-your-app/4.2.2-connect-your-app-to-foundry-agent/Readme.md)
 
-Your `contract-review-app` has only ever talked to your n8n workflow, and the Foundry agent from Lab 4.2 has no way to reach it. You'll collect your Azure key, endpoint and model name, then paste one prompt into Claude Code that connects the app to Foundry and adds an **agent selector** to the chat, so the user decides whether the n8n Agent or the Foundry Agent answers each question. You'll test both agents, read the **Trace** under each Foundry answer (model, latency and token usage), and push the code to GitHub — all without opening a terminal.
+Your `contract-review-app` has only ever talked to your n8n workflow, and the Foundry agent from Lab 4.2.1 has no way to reach it. You'll collect your Azure key, endpoint and model name, then paste one prompt into Claude Code that connects the app to Foundry and adds an **agent selector** to the chat, so the user decides whether the n8n Agent or the Foundry Agent answers each question. You'll test both agents, read the **Trace** under each Foundry answer (model, latency and token usage), and push the code to GitHub — all without opening a terminal.
 
 ---
 
