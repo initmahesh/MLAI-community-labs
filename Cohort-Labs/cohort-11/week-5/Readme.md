@@ -29,9 +29,9 @@ Your agent responds, but does it respond well? You'll see it over-answer a simpl
 
 ---
 
-### [Bonus — Fine-Tuning LLMs with LoRA (Colab)](./fine-tuning-colab/README.md)
+### [Lab 5.3 — Build Your GTM Research Workspace from a PRD](./5.3-GTM/Readme.md)
 
-Fine-tune an open-source model with parameter-efficient techniques (LoRA and 4-bit QLoRA quantization) in a Google Colab notebook on a free T4 GPU. You'll prepare a custom dataset, format it with ChatML and run inference with the trained adapter.
+Once the product is defined, the next question is who to sell it to. You'll connect Composio to Claude, add a GTM skill, and hand it your PRD. You get back one page with target companies, decision-makers, competitors and pricing, pain points and rules, and where to find customers, with a source link on every row.
 
 ---
 
