@@ -68,7 +68,7 @@ Open **Claude Code Desktop** and load the project you built.
 
 Download the skill file for this lab, then move it into your project's main folder, the same folder where your app code lives.
 
-➡️ **[Download `skill.md`](https://pragyaallc-my.sharepoint.com/:t:/g/personal/sachin_parmar_legalgraph_ai/IQB0EdIgyxlBS6H9iuk2pgsCAWqhPAOj37dTbb9u0-BOG8s?e=oaHxYG)**
+➡️ **[Download `skill.md`](https://pragyaallc-my.sharepoint.com/:t:/g/personal/anushka_srivastava_legalgraph_ai/cQquNaLvxZbFQ6Dhh47lydiTEgUBs_MltsKQi2GY1HXZSfziqQ)**
 
 ### Step 3: Create the Right Folder for the Skill
 
@@ -206,6 +206,12 @@ AZURE_AGENT_NAME=
 
 Finally, deploy with the new variables. Open **Deploys**, click **Trigger deploy** and choose **Deploy project**. Wait until the latest production deploy shows **Published**.
 
+![Trigger deploy in Netlify](./images/10.png)
+
+Then open your live Netlify URL, open a contract and send a message in the chat. The reply now comes from your Azure agent.
+
+![Chat with the Azure agent on the live site](./images/11.png)
+
 > ✅ **Checkpoint:** `AZURE_API_KEY`, `AZURE_PROJECT_ENDPOINT` and `AZURE_AGENT_NAME` appear in Netlify, the latest deploy finished after you added them, and chat works on your live URL.
 
 ---
@@ -229,7 +235,7 @@ To view your agent's traces:
    - **Execution Cost**
    - The full request and response, for debugging
 
-![Traces in Azure AI Foundry](./images/10.png)
+![Traces in Azure AI Foundry](./images/12.png)
 
 This is where you monitor real usage, catch problems early and see what your agent does behind the scenes.
 
