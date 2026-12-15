@@ -19,7 +19,7 @@ Your app already works on `http://localhost:3000`, and that was the easy part. T
 
 **Security scan and fixes → verify → push to GitHub → deploy to Netlify → point Supabase at the live URL**
 
-Both parts run from Claude Code Desktop. The security part stays inside Claude Code. The deployment part also uses your terminal (for git), the GitHub website, the Netlify website and the Supabase dashboard.
+Both parts start in Claude Code Desktop. The security part stays inside Claude Code. In the deployment part, Claude handles the git work, and you deploy from the Netlify dashboard and set the redirect URLs in the Supabase dashboard.
 
 ---
 
@@ -31,7 +31,7 @@ Both parts run from Claude Code Desktop. The security part stays inside Claude C
 
 ✅ **Your `dev-os` fork on GitHub**, from Lab 5.1.1.
 
-✅ **A Netlify account.** You can create one in Part 2 by signing up with GitHub.
+✅ **A Netlify account.** You can create one at [netlify.com](https://www.netlify.com) by signing up with GitHub.
 
 ---
 

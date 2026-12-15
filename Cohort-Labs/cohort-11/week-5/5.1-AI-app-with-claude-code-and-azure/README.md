@@ -33,7 +33,7 @@ Every Claude prompt you write in this course follows that sequence. By the end, 
 | **[Lesson 1 — Planning & Architecture](./01-planning-and-architecture-lesson/README.md)** | Build the foundation that makes every future prompt coherent — fork the starter repo, understand the project structure, and generate your high-level design (HLD), low-level design (LLD) and implementation blueprint |
 | **[Lesson 2 — Building the Application](./02-building-the-application-lesson/README.md)** | Use Claude Code to scaffold the app and implement every feature from your HLD, LLD and specs |
 | **[Lesson 3 — Security & Deployment](./03-security-and-deployment-part/README.md)** | Scan and fix every security vulnerability, then push to GitHub and deploy live on Netlify |
-| **[Lesson 4 — Azure AI Agent Integration](./04-integration-of-your-app-with-azure-ai/README.md)** | Replace the OpenAI backend with an Azure AI Foundry agent, add your Azure keys via the Netlify connector, and monitor every conversation in real time via Traces |
+| **[Lesson 4 — Azure AI Agent Integration](./04-integration-of-your-app-with-azure-ai/README.md)** | Replace the OpenAI backend with an Azure AI Foundry agent, add your Azure keys to Netlify, and monitor every conversation in real time via Traces |
 
 Work through them **in order**. Each lesson builds directly on what the previous one produced — the HLD, LLD and specs from Lesson 1 drive every build prompt in Lesson 2, you cannot harden and deploy something that doesn't exist yet, and Lesson 4 requires both a live app (Lessons 1–3) and an Azure AI agent (Week 4 — Lab 01).
 
@@ -84,7 +84,6 @@ These are the Claude-specific concepts you will encounter and use across all les
 | **Skills / slash commands** | Lesson 1 — reusable `SKILL.md` files that define exactly how Claude should approach a task, invoked with `/skill-name` | [Skills guide →](https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf) |
 | **Plan Mode** | Lesson 1 — Claude reads and reasons but writes nothing until you approve; catches architecture gaps before any code is written | [Claude Code →](https://docs.anthropic.com/en/docs/claude-code) |
 | **`@` file references** | Lesson 1 — point Claude directly at a file path instead of pasting content; Claude reads it in context | [Prompt engineering →](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview) |
-| **Netlify connector** | Lesson 4 — lets Claude manage your Netlify project directly, including setting environment variables, without leaving Claude Code | [Claude Code →](https://docs.anthropic.com/en/docs/claude-code) |
 
 ---
 
