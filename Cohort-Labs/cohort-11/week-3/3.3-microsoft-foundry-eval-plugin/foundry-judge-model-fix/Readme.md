@@ -18,7 +18,7 @@ The fix is straightforward: deploy a model first, then come back and configure t
 
 ## What You'll Do in This Lab
 
-- **Step 1**: Deploy **gpt-4.1** as your first model — this unlocks the Judge model dropdown for Lab 3.2, Step 9.
+- **Step 1**: Deploy **gpt-4.1-mini** as your first model — this unlocks the Judge model dropdown for Lab 3.2, Step 9.
 - **Step 2**: Return to your evaluation and confirm the dropdown is now active.
 - **Step 3**: Deploy **gpt-5** — needed for Lab 3.2, Step 10, when you re-run the evaluation with a stronger judge.
 
@@ -26,7 +26,7 @@ Work through the steps in order. Step 3 can be done now or when you reach Step 1
 
 ---
 
-## Step 1: Deploy gpt-4.1
+## Step 1: Deploy gpt-4.1-mini
 
 **What you're doing**: Adding a model deployment to your Foundry project so the Judge model dropdown has something to show.
 
@@ -44,11 +44,11 @@ Work through the steps in order. Step 3 can be done now or when you reach Step 1
 
 ![image](./assets/2.png)
 
-4. In the search bar, type **gpt-4.1** and select it from the results.
+4. In the search bar, type **gpt-4.1-mini** and select it from the results.
 
-   > **Note**: Avoid **gpt-4o** and **gpt-4o-mini** — both are deprecated and being retired. Use gpt-4.1 instead.
+   > **Note**: Avoid **gpt-4o** and **gpt-4o-mini** — both are deprecated and being retired. Use gpt-4.1-mini instead.
 
-   > **Note**: You may see **gpt-4.1** labelled as "Legacy" in the Foundry interface. This label means the model is on a slower release track, not that it is broken or unavailable. It works correctly for this evaluation.
+   > **Note**: You may see **gpt-4.1-mini** labelled as "Legacy" in the Foundry interface. This label means the model is on a slower release track, not that it is broken or unavailable. It works correctly for this evaluation.
 
    ![image](./assets/3.png)
 
@@ -58,7 +58,7 @@ Work through the steps in order. Step 3 can be done now or when you reach Step 1
 
 6. Wait for the status to update to **Succeeded**. This usually takes under a minute.
 
-**Output**: Your Foundry project now has one active model deployment — gpt-4.1. The Judge model dropdown in your evaluation setup will recognise it.
+**Output**: Your Foundry project now has one active model deployment — gpt-4.1-mini. The Judge model dropdown in your evaluation setup will recognise it.
 
 ---
 
@@ -71,10 +71,10 @@ Work through the steps in order. Step 3 can be done now or when you reach Step 1
 1. In the left sidebar, click **Evaluations**.
 2. Click **Create** (or open the evaluation run you were configuring before you hit the greyed-out dropdown).
 3. Navigate to the **Criteria** section.
-4. Click the **Judge model** dropdown — it should now show **gpt-4.1** as an option.
-5. Select **gpt-4.1** and continue with the rest of the evaluation setup from Lab 3.2, Step 9.
+4. Click the **Judge model** dropdown — it should now show **gpt-4.1-mini** as an option.
+5. Select **gpt-4.1-mini** and continue with the rest of the evaluation setup from Lab 3.2, Step 9.
 
-**Output**: The Judge model dropdown is active and gpt-4.1 is selected. You can now complete the evaluation run you started in Lab 3.2.
+**Output**: The Judge model dropdown is active and gpt-4.1-mini is selected. You can now complete the evaluation run you started in Lab 3.2.
 
 ---
 
@@ -82,7 +82,7 @@ Work through the steps in order. Step 3 can be done now or when you reach Step 1
 
 **What you're doing**: Deploying a second model — gpt-5 — so it is available when you re-run the evaluation with a stronger judge in Lab 3.2, Step 10.
 
-**Why this matters**: Lab 3.2 asks you to run the same evaluation twice — once with gpt-4.1 as the judge and once with gpt-5 — and compare how the choice of judge affects your scores. Just as you needed to deploy gpt-4.1 before it appeared in the dropdown, you need to deploy gpt-5 before it appears there too.
+**Why this matters**: Lab 3.2 asks you to run the same evaluation twice — once with gpt-4.1-mini as the judge and once with gpt-5 — and compare how the choice of judge affects your scores. Just as you needed to deploy gpt-4.1-mini before it appeared in the dropdown, you need to deploy gpt-5 before it appears there too.
 
 You can do this step now, before you finish Lab 3.2, or come back to it when you reach Step 10. Either works.
 
@@ -102,9 +102,9 @@ You can do this step now, before you finish Lab 3.2, or come back to it when you
 
 | Problem | Cause | Fix |
 |---|---|---|
-| Judge model dropdown is greyed out | No models deployed in this Foundry project | Deploy gpt-4.1 via Models → Deployments → Deploy a base model |
+| Judge model dropdown is greyed out | No models deployed in this Foundry project | Deploy gpt-4.1-mini via Models → Deployments → Deploy a base model |
 | gpt-5 not showing in dropdown | Not yet deployed | Deploy gpt-5 the same way, then return to the evaluation |
-| Model shows as "Legacy" | Release track label, not a quality issue | Ignore it — gpt-4.1 works correctly for this evaluation |
+| Model shows as "Legacy" | Release track label, not a quality issue | Ignore it — gpt-4.1-mini works correctly for this evaluation |
 
 ---
 

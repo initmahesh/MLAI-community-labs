@@ -89,6 +89,8 @@ In this lab, you'll:
 
 ### Step 1: Ask Your Agent a Simple Question
 
+**Why now**: This is the starting point. You can't judge a fix without a baseline, so before changing anything you capture how the agent behaves today. Everything after this step is aimed at closing the gap you see here.
+
 **What you're doing**: Running your existing agent against a simple factual contract question to see exactly how it responds today — before any changes.
 
 **Why this matters**: You need to see the before state with your own eyes so the improvement is obvious when you come back to it after fine-tuning. Take a screenshot — you'll want to compare it later.
@@ -115,6 +117,8 @@ In this lab, you'll:
 
 **Output**: You've seen the problem first-hand. The response is technically accurate but far too verbose for a simple factual question. It includes risk analysis, recommendations, and scores that no one asked for.
 
+**Up next**: Now you fix it. In Phase 2 you'll train a new version of the model on examples of the right behavior.
+
 ---
 
 ## Phase 2: Fine-Tune the Model
@@ -123,23 +127,29 @@ Now that you've seen the problem — the agent returning a full legal briefing w
 
 ### Step 2: Open the Fine-Tuning Section
 
+**Why now**: In Step 1 you saw the problem, and a prompt tweak won't fix it (see above). The fix is to change the model itself, and that happens in the Training section, not in the agent screen where you just were.
+
 **What you're doing**: Navigating to the fine-tuning feature inside Azure AI Foundry where you'll create the training job.
 
 **Why this matters**: Fine-tuning is a separate workflow from building agents — it lives in its own section of Foundry. You need to find it before you can do anything else.
 
 **Action items**:
 
-1. In the left sidebar of your Azure AI Foundry project, scroll down until you see **Fine-tuning** and click it.
+1. In the left sidebar of your Azure AI Foundry project, scroll down to the **Improve** section and click **Training**.
 
-2. You'll see a screen listing any previous fine-tuning jobs (probably empty for now). Click the **Fine-tune** button in the top right corner.
+2. You'll see a screen listing any previous training jobs. Click the **Train** button in the top right corner.
 
-![image](./assets/8.png)
+![image](./assets/28.png)
 
 **Output**: A multi-step form opens. This is where you'll configure your training job.
+
+**Up next**: The first screen of the form asks which model and method to use.
 
 ---
 
 ### Step 3: Fill In the Basic Details
+
+**Why now**: You've opened the training form. Before it asks for any data, it needs to know *what kind* of training this is and *which model* to train, because the datasets in the next step must match those choices.
 
 **What you're doing**: Setting the three core settings that define what kind of fine-tuning job this will be and which model you're training.
 
@@ -161,9 +171,13 @@ Now that you've seen the problem — the agent returning a full legal briefing w
 
 **Output**: Basic details confirmed. The form moves to the dataset upload step.
 
+**Up next**: With the job defined, you give it the examples to learn from.
+
 ---
 
 ### Step 4: Upload Your Training and Validation Datasets
+
+**Why now**: The job type and base model are set, so the form now needs the examples. This is the heart of fine-tuning: the model can only learn the direct-answer pattern from examples you show it.
 
 **What you're doing**: Giving the model the examples it will learn from — one set for training and one for checking its progress.
 
@@ -190,9 +204,13 @@ Now that you've seen the problem — the agent returning a full legal briefing w
 
 **Output**: Both datasets are uploaded. The model now has everything it needs to learn from.
 
+**Up next**: One last screen of training settings before you submit.
+
 ---
 
 ### Step 5: Review the Optional Settings
+
+**Why now**: The model and data are in place, so all that's left is *how* training runs. This is the last screen before you submit, so you check the defaults and turn on auto-deploy, which saves you a manual deployment later in Step 8.
 
 **What you're doing**: Looking at the advanced training controls and leaving them at their defaults.
 
@@ -220,9 +238,13 @@ The form shows these settings:
 
 **Output**: Your fine-tuning job is submitted. Foundry now takes over.
 
+**Up next**: Training takes time, so you monitor it until it completes.
+
 ---
 
 ### Step 6: Wait for Training to Complete
+
+**Why now**: You submitted the job in Step 5, but nothing can use the new model until training finishes. This step is the pause between configuring the job and using its result.
 
 **What you're doing**: Monitoring the training job as it moves through its three stages.
 
@@ -248,11 +270,15 @@ The form shows these settings:
 
 **Output**: Your fine-tuned model is ready. It has learned the response pattern from your training examples and is now a separate model deployment you can attach to your agent.
 
+**Up next**: The model is trained, so now you connect it to your agent (Phase 3).
+
 ---
 
 ## Phase 3: Switch Your Agent to the Fine-Tuned Model
 
 ### Step 7: Open Your Agent
+
+**Why now**: The fine-tuned model exists, but your agent is still pointing at the base gpt-4.1, so it will keep over-answering. The model and the agent are separate, so you go back to the agent to connect them.
 
 **What you're doing**: Going back to your existing agent to swap out the model it uses.
 
@@ -267,6 +293,8 @@ The form shows these settings:
 ---
 
 ### Step 8: Select Your Fine-Tuned Model
+
+**Why now**: You're inside the agent from Step 7. Swapping the model here is the one change that applies everything training taught the model, without touching the agent's instructions or tools.
 
 **What you're doing**: Switching your agent from the base gpt-4.1 to the fine-tuned version you just trained.
 
@@ -284,11 +312,15 @@ The form shows these settings:
 
 **Output**: Your agent is now running on your fine-tuned model. Everything else about the agent — its instructions, its file search tools, its behavior — stays exactly the same. Only the underlying model has changed.
 
+**Up next**: Re-run your Step 1 test to see whether it worked.
+
 ---
 
 ## Phase 4: See the Improvement
 
 ### Step 9: Ask the Same Question Again
+
+**Why now**: Training and the model swap are done, but you don't know yet whether it worked. Repeating the exact test from Step 1 changes only one thing, the model, so any difference you see is down to fine-tuning.
 
 **What you're doing**: Running the exact same test as Step 1 — same question, same contract — to see how the fine-tuned model responds differently.
 
