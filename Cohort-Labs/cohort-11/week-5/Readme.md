@@ -18,7 +18,7 @@ A four-lesson path that teaches a repeatable process: plan before you build, bui
 |---|---|
 | [Lesson 1 — Planning & Architecture](./5.1-AI-app-with-claude-code-and-azure/01-planning-and-architecture-lesson/README.md) | Fork the starter repo and generate your engineering document and implementation specs |
 | [Lesson 2 — Building the Application](./5.1-AI-app-with-claude-code-and-azure/02-building-the-application-lesson/README.md) | Use Claude Code to scaffold the app and implement every feature |
-| [Lesson 3 — Security & Deployment](./5.1-AI-app-with-claude-code-and-azure/03-security-and-deployment-part/readme.md) | Scan and fix vulnerabilities, push to GitHub, deploy live on Netlify |
+| [Lesson 3 — Security & Deployment](./5.1-AI-app-with-claude-code-and-azure/03-security-and-deployment-part/README.md) | Scan and fix vulnerabilities, push to GitHub, deploy live on Netlify |
 | [Lesson 4 — Azure AI Agent Integration](./5.1-AI-app-with-claude-code-and-azure/04-integration-of-your-app-with-azure-ai/README.md) | Connect your Foundry agent to the app and monitor usage and cost through Traces |
 
 ---

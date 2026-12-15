@@ -1,4 +1,4 @@
-[← Lesson 3 — Security & Deployment](../03-security-and-deployment-part/readme.md)
+[← Lesson 3 — Security & Deployment](../03-security-and-deployment-part/README.md)
 
 ---
 
@@ -94,7 +94,7 @@ Claude will read the skill and start updating your codebase automatically. This 
 
 ### Step 5 — Update Your Keys
 
-Once Claude finishes, you need to add two new keys to your `.env` file: `AZURE_API_KEY` and `AZURE_AGENT_ENDPOINT`. Here is how to get both from Azure AI Foundry.
+Once Claude finishes, you need to add two new keys to your `contractiq/.env.local` file: `AZURE_API_KEY` and `AZURE_AGENT_ENDPOINT`. Here is how to get both from Azure AI Foundry.
 
 **How to get your Azure keys:**
 
@@ -160,7 +160,7 @@ Claude will handle the push for you. Since you connected GitHub to **Netlify** b
 
 > **Netlify** is the platform that hosts your web app and makes it accessible to anyone on the internet. **GitHub** is where your code is stored — and the two are linked so that every time you push new code to GitHub, Netlify automatically picks it up and updates your live site.
 
-**Now add your Azure keys to Netlify.** Netlify has its own copy of your settings — it does not automatically read from your local `.env`. Use the Netlify connector in Claude Code to add them. Paste this prompt:
+**Now add your Azure keys to Netlify.** Netlify has its own copy of your settings — it does not automatically read from your local `.env.local`. Use the Netlify connector in Claude Code to add them. Paste this prompt:
 
 > **Prompt to paste into Claude:**
 > ```

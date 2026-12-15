@@ -30,12 +30,12 @@ Every Claude prompt you write in this course follows that sequence. By the end, 
 
 | Lesson | What You Do |
 |---|---|
-| **[Lesson 1 — Planning & Architecture](./01-planning-and-architecture-lesson/README.md)** | Build the foundation that makes every future prompt coherent — fork the starter repo, understand the project structure, and generate your engineering document and implementation blueprint |
-| **[Lesson 2 — Building the Application](./02-building-the-application-lesson/README.md)** | Use Claude Code to scaffold the app and implement every feature from your engineering docs |
-| **[Lesson 3 — Security & Deployment](./03-security-and-deployment-part/readme.md)** | Scan and fix every security vulnerability, then push to GitHub and deploy live on Netlify |
+| **[Lesson 1 — Planning & Architecture](./01-planning-and-architecture-lesson/README.md)** | Build the foundation that makes every future prompt coherent — fork the starter repo, understand the project structure, and generate your high-level design (HLD), low-level design (LLD) and implementation blueprint |
+| **[Lesson 2 — Building the Application](./02-building-the-application-lesson/README.md)** | Use Claude Code to scaffold the app and implement every feature from your HLD, LLD and specs |
+| **[Lesson 3 — Security & Deployment](./03-security-and-deployment-part/README.md)** | Scan and fix every security vulnerability, then push to GitHub and deploy live on Netlify |
 | **[Lesson 4 — Azure AI Agent Integration](./04-integration-of-your-app-with-azure-ai/README.md)** | Replace the OpenAI backend with an Azure AI Foundry agent, add your Azure keys via the Netlify connector, and monitor every conversation in real time via Traces |
 
-Work through them **in order**. Each lesson builds directly on what the previous one produced — the engineering documents from Lesson 1 drive every build prompt in Lesson 2, you cannot harden and deploy something that doesn't exist yet, and Lesson 4 requires both a live app (Lessons 1–3) and an Azure AI agent (Week 4 — Lab 01).
+Work through them **in order**. Each lesson builds directly on what the previous one produced — the HLD, LLD and specs from Lesson 1 drive every build prompt in Lesson 2, you cannot harden and deploy something that doesn't exist yet, and Lesson 4 requires both a live app (Lessons 1–3) and an Azure AI agent (Week 4 — Lab 01).
 
 ```
 Lesson 1: Planning    →   Lesson 2: Building     →   Lesson 3: Ship It     →   Lesson 4: Azure AI
@@ -66,7 +66,7 @@ Every choice here was made deliberately. You're not picking the stack — it's f
 |---|---|---|
 | **Frontend** | Next.js 14, TypeScript, Tailwind CSS | Full-stack React framework with server components, type safety, and utility-first styling that maps cleanly to a design system |
 | **Database & Auth** | Supabase (PostgreSQL + Auth) | Hosted Postgres with built-in authentication and Row Level Security — one user's contracts are never visible to another |
-| **AI** | Claude API (Anthropic) | Powers the contract analysis and chat — the same model you're using as your build tool |
+| **AI** | OpenAI GPT-4o (server-side) | Powers the contract analysis and chat from Next.js API routes; Lesson 4 swaps it for an Azure AI Foundry agent |
 | **Deployment** | Netlify | Zero-config deployment from GitHub with encrypted environment variables and automatic redeploys |
 | **Build Tool** | Claude Code Desktop | Plans, writes, secures, and debugs the application — your primary interface throughout every lesson |
 | **AI Agent Platform** | Azure AI Foundry | Hosts and runs the AI agent that powers your app's chat; provides real-time Traces with token usage and monitoring per conversation |
