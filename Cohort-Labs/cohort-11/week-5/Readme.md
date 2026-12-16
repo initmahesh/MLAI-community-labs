@@ -18,7 +18,7 @@ A four-lesson path that teaches a repeatable process: plan before you build, bui
 |---|---|
 | [Lesson 1 — Planning & Architecture](./5.1-AI-app-with-claude-code-and-azure/01-planning-and-architecture-lesson/README.md) | Fork the starter repo and generate your engineering document and implementation specs |
 | [Lesson 2 — Building the Application](./5.1-AI-app-with-claude-code-and-azure/02-building-the-application-lesson/README.md) | Use Claude Code to scaffold the app and implement every feature |
-| [Lesson 3 — Security & Deployment](./5.1-AI-app-with-claude-code-and-azure/03-security-and-deployment-part/readme.md) | Scan and fix vulnerabilities, push to GitHub, deploy live on Netlify |
+| [Lesson 3 — Security & Deployment](./5.1-AI-app-with-claude-code-and-azure/03-security-and-deployment-part/README.md) | Scan and fix vulnerabilities, push to GitHub, deploy live on Netlify |
 | [Lesson 4 — Azure AI Agent Integration](./5.1-AI-app-with-claude-code-and-azure/04-integration-of-your-app-with-azure-ai/README.md) | Connect your Foundry agent to the app and monitor usage and cost through Traces |
 
 ---
@@ -29,9 +29,9 @@ Your agent responds, but does it respond well? You'll see it over-answer a simpl
 
 ---
 
-### [Bonus — Fine-Tuning LLMs with LoRA (Colab)](./fine-tuning-colab/README.md)
+### [Lab 5.3 — Build Your GTM Research Workspace from a PRD](./5.3-GTM/Readme.md)
 
-Fine-tune an open-source model with parameter-efficient techniques (LoRA and 4-bit QLoRA quantization) in a Google Colab notebook on a free T4 GPU. You'll prepare a custom dataset, format it with ChatML and run inference with the trained adapter.
+Once the product is defined, the next question is who to sell it to. You'll connect Composio to Claude, add a GTM skill, and hand it your PRD. You get back one page with target companies, decision-makers, competitors and pricing, pain points and rules, and where to find customers, with a source link on every row.
 
 ---
 
