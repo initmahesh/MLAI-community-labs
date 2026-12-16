@@ -15,7 +15,7 @@ By the end of this lab you will have a repeatable process for building a GTM str
 Before you start, make sure you have:
 
 - A **Claude account** — sign in at [claude.ai](https://claude.ai)
-- The **GTM Strategy plugin file** — download it from the link your instructor shared
+- The **GTM Strategy plugin file** — [gtm-plugin](https://pragyaallc-my.sharepoint.com/:u:/g/personal/anushka_srivastava_legalgraph_ai/cQrUUZTRixVNTrTn8n2K424jEgUBo5UvRNKfAxCHfsgKy_WIXQ)
 - (Optional but recommended) A **PRD document** for your own product — you will use it in the advanced test cases at the end
 
 ---
