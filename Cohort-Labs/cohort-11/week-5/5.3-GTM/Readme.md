@@ -62,33 +62,29 @@ Once the plugin appears in your list, click on it to activate it. You will see i
 >
 > The GTM plugin does not just work on its own — you can connect it to a set of tools to actually execute parts of your GTM plan. For example, you can connect it to an email sending platform to run outbound campaigns, or to a list-building tool to find your ICP contacts automatically.
 >
-> Each tool needs an API key. You get the key from the tool's dashboard (links below), then paste it into the plugin's settings when prompted.
+> Each tool needs an API key. You get the key from the tool's dashboard (links below), then add it to a `.env` file.
 >
-> Here is a full list of tools the plugin supports, what each one does, and where to sign up:
+> The plugin needs these five keys:
 >
-> | Tool | What it does | Sign up |
-> |---|---|---|
-> | **Smartlead** | Sends your cold email campaigns | [smartlead.ai](https://smartlead.ai/) |
-> | **Instantly** | Alternative cold email sending platform | [instantly.ai](https://instantly.ai/) |
-> | **Prospeo** | Builds lead lists — finds emails from companies and job titles | [prospeo.io](https://prospeo.io/) |
-> | **GetLeads** | Finds and exports contacts, first stop in the email waterfall | [getleads.io](https://getleads.io/) |
-> | **Blitz** | Turns a domain into a list of contacts | [useblitz.com](https://www.useblitz.com/) |
-> | **Dynadot** | Buys sending domains for your outbound infrastructure | [dynadot.com](https://www.dynadot.com/) |
-> | **Zapmail** | Creates and manages sending inboxes on those domains | [zapmail.ai](https://zapmail.ai/) |
-> | **MillionVerifier** | Validates email addresses so you don't bounce | [millionverifier.com](https://www.millionverifier.com/) |
-> | **LeadMagic** | Email validation + detects the type of email gateway a company uses | [leadmagic.io](https://leadmagic.io/) |
-> | **Deepline** | Runs the email-finding waterfall across multiple providers via CLI | [code.deepline.com](https://code.deepline.com/INSTALL.md) |
-> | **OpenAI** | Scores companies against your ICP at scale (qualification) | [platform.openai.com](https://platform.openai.com/api-keys) |
-> | **OpenRouter** | Cheap AI model for writing personalised first lines in emails | [openrouter.ai](https://openrouter.ai/) |
-> | **Exa** | Finds companies similar to your best customers using website content | [exa.ai](https://exa.ai/) |
-> | **Parallel.ai** | Natural language company search — finds lookalike accounts | [parallel.ai](https://parallel.ai/) |
-> | **RapidAPI** | Google Maps scraping and LinkedIn data for list building | [rapidapi.com](https://rapidapi.com/) |
-> | **OpenWebNinja** | Pulls company news and blog content for personalisation | [openwebninja.com](https://www.openwebninja.com/) |
-> | **Clay** | Builds GTM workflows that enrich and score leads automatically | [clay.com](https://clay.com/) |
-> | **Apify** | Scrapes LinkedIn engagement, ad libraries, and social posts | [apify.com](https://apify.com/) |
-> | **Zenrows** | Renders JavaScript-heavy pages that block normal scrapers | [zenrows.com](https://www.zenrows.com/) |
+> | Tool | Environment variable | What it does | Where to find the key | Used by |
+> |---|---|---|---|---|
+> | **Smartlead** | `SMARTLEAD_API_KEY` | Sending platform for your cold email campaigns | [smartlead.ai](https://smartlead.ai/) → Dashboard → Settings → API | `cold-email-kickoff`, `email-deliverability-audit`, `positive-reply-scoring` |
+> | **Prospeo** | `PROSPEO_API_KEY` | Company and people search | [prospeo.io](https://prospeo.io/) → Dashboard → API (the X-KEY) | `list-builder`, `cold-email-kickoff` |
+> | **OpenAI** | `OPENAI_API_KEY` | AI scoring of candidates against your ICP | [platform.openai.com](https://platform.openai.com/api-keys) | `list-builder` |
+> | **RapidAPI** | `RAPIDAPI_KEY` | LinkedIn engagement data. Subscribe to [Realtime LinkedIn Bulk Data](https://rapidapi.com/apibuilderz/api/realtime-linkedin-bulk-data) | [rapidapi.com](https://rapidapi.com/) | `competitor-engagers` |
+> | **OpenRouter** | `OPENROUTER_API_KEY` | ICP qualification of engagers | [openrouter.ai](https://openrouter.ai/keys) | `competitor-engagers` |
 >
-> You do not need all of these to get started. The minimum set for your first campaign is **Smartlead + Prospeo + Dynadot + Zapmail**. Add the others as your workflow grows.
+> Copy the template below into a file named `.env` and fill in your keys:
+>
+> ```
+> SMARTLEAD_API_KEY=
+> PROSPEO_API_KEY=
+> OPENAI_API_KEY=
+> RAPIDAPI_KEY=
+> OPENROUTER_API_KEY=
+> ```
+>
+> You do not need all five to get started. Each skill only needs the keys listed in its **Used by** column.
 
 ![images](./images/4.png)
 
