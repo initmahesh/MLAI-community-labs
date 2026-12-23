@@ -13,6 +13,7 @@
 - [Phase 4: See the Improvement](#phase-4-see-the-improvement)
 - [Before and After](#before-and-after)
 - [What You Actually Built](#what-you-actually-built)
+- [Let's Learn Some More Fine-Tuning Methods](#lets-learn-some-more-fine-tuning-methods)
 
 ---
 
@@ -361,3 +362,76 @@ The agent didn't change. The instructions didn't change. The contract didn't cha
 You didn't just make one answer shorter. You changed how the model handles an entire class of questions. Every time someone asks a direct factual question about a contract, your fine-tuned model will now default to giving a direct factual answer — not a legal brief.
 
 That's the difference between patching symptoms and fixing root causes.
+
+---
+
+## Let's Learn Some More Fine-Tuning Methods
+
+In this lab you used **Supervised** fine-tuning. Azure AI Foundry has two more methods. All three fix a model's behavior, but each one teaches it in a different way:
+
+| Method | In plain words |
+|---|---|
+| **1. Supervised (SFT)** | "Here is the right answer. Copy this style." |
+| **2. Preference (DPO)** | "This answer is better than that one." |
+| **3. Reinforcement (RFT)** | "Try it yourself. I will give you a score." |
+
+### 1. Supervised fine-tuning (SFT): already covered
+
+We have already learned this one: it is what you did in this lab, by showing the model the right answers. So let's move on to the second method.
+
+### 2. Direct preference optimization (DPO): learn by comparison
+
+This is the second method.
+
+**The idea:** DPO trains the model on pairs of responses to the same prompt, one marked as preferred and one as non-preferred. The model learns to make responses like the preferred one more likely and responses like the non-preferred one less likely.
+
+**Dataset:** [`contract_qa_dpo.jsonl`](./datasets/contract_qa_dpo.jsonl) (14 examples)
+
+Each example has the question (`input`), a good answer (`preferred_output`) and a bad answer (`non_preferred_output`).
+
+```json
+{"input": {"messages": [
+   {"role": "system", "content": "You are a contract analysis assistant..."},
+   {"role": "user", "content": "Contract excerpt: ...\n\nQuestion: Who are the borrower and lender?"}]},
+ "preferred_output": [{"role": "assistant", "content": "The Borrower is TIDES ON BOCA RATON NORTH OWNER, LLC, and the Lender is ACM CRE FUND I-L, LP."}],
+ "non_preferred_output": [{"role": "assistant", "content": "The Borrower is ACM CRE FUND I-L, LP, and the Lender is TIDES ON BOCA RATON NORTH OWNER, LLC."}]}
+```
+
+Look closely: the bad answer sounds confident but swaps the two parties. The bad answers in this file were written on purpose, to show mistakes a model could make.
+
+**Use it when** the model is mostly right but keeps repeating a certain kind of mistake.
+
+### 3. Reinforcement fine-tuning (RFT): learn by scoring
+
+**The idea:** RFT does not provide the model with a target response. The model generates an answer, a **grader** scores it against defined criteria, and training adjusts the model to achieve higher scores.
+
+**Dataset:**
+- [`contract_qa_rft_train.jsonl`](./datasets/contract_qa_rft_train.jsonl) (10 examples to learn from)
+- [`contract_qa_rft_validation.jsonl`](./datasets/contract_qa_rft_validation.jsonl) (4 examples to test on)
+- [`rft_python_grader.py`](./datasets/rft_python_grader.py) (the grader)
+
+Each example has a question but no `assistant` answer. Instead, it carries the facts the grader checks:
+
+```json
+{"messages": [{"role": "user", "content": "You are a contract analysis assistant... Question: What extension dates are available under Section 2.9?"}],
+ "reference_answer": "The Borrower may extend the Stated Maturity Date to June 9, 2026 ... June 9, 2027 ...",
+ "key_facts": ["June 9, 2026", "June 9, 2027"],
+ "forbidden_phrases": ["without conditions"]}
+```
+
+The instructions sit inside the `user` message, because the model used for this method (`o4-mini`) does not take a `system` message here.
+
+**How the grader gives points** (from 0 to 1):
+
+| What it checks | Points |
+|---|---|
+| Are the key facts in the answer? | Up to 0.7 |
+| Is the right section number mentioned, when one is expected? | 0.2 |
+| Is the answer short (60 words or fewer)? | 0.1, or 0.05 if longer |
+
+The score is **0** if the answer is empty, has no key facts, uses a forbidden phrase, or starts with the wrong `Yes` or `No`.
+
+**Start with SFT.** Move to DPO if the same mistakes keep coming back. Choose RFT when you can score answers reliably. 
+
+
+reference:- [Microsoft Foundry fine-tuning documentation](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/fine-tuning)
