@@ -16,9 +16,11 @@ This is a reading lab, so there is nothing to run. Prices, model IDs and platfor
 
 The most expensive thing a team does is rebuild the same solution for the next customer. An **accelerator** is a solution packaged so the next project starts from something that works. Keep the **reusable core**, and turn everything **customer-specific** into **settings with documented defaults**. The next team then configures the asset instead of rewriting it. Do this while the build is fresh, before anyone forgets why a value was hardcoded.
 
+![Diagram: packaging a build into an accelerator](images/m5-1-flow.png)
+
 ### Three asset types
 
-![Three accelerator formats: agent template, MCP server package, eval suite](https://raw.githubusercontent.com/initmahesh/MLAI-community-labs/main/Cohort-Labs/cohort-11/claude-dev-certification-labs/images/m5-accelerator-formats.png)
+![Three accelerator formats: agent template, MCP server package, eval suite](images/m5-accelerator-formats.png)
 
 | Asset type | What it bundles | What good packaging needs |
 |---|---|---|
@@ -55,6 +57,8 @@ For all three, bundle for audit: the data touched, the identity acted under, and
 
 Packaging for reuse already did most of the work. The **settings** show the asset can be configured, the **documented assumptions** tell a maintainer what environment it expects, and the **eval** lets them confirm it works. The contribution channel takes that package as one unit (version, install steps and components), so a team that never spoke to you gets the same working setup.
 
+![Diagram: what a contribution needs to be accepted](images/m5-2-flow.png)
+
 ### Match the channel
 
 Each channel fits one kind of contribution. The **Claude Cookbook** is a GitHub repository of focused, self-contained reference implementations. **Open-source MCP servers and tools** each live in their own repository with their own rules. Sending a full multi-component application to the Cookbook is a mismatch: reviewers check one focused pattern, so it stalls. This is one of the most common reasons a contribution is never reviewed.
@@ -84,9 +88,13 @@ Licensing and attribution decide whether a contribution can be accepted at all, 
 | ⚠️ **Adds cost** | The maintainer bar and licensing gate are real work on top of making the code run. |
 | ❌ **Skip it** | If code has an engagement licensing constraint you cannot clear, escalate to the owner instead. |
 
+![Summary: the checks before contributing](images/m5-2-card.png)
+
 ## 5.3 Requirements and Lifecycle
 
 Every deployment decision depends on requirements that already exist. This section shows where they come from and where they fit in the project.
+
+![Diagram: the seven lifecycle phases and their gates](images/m5-3-flow.png)
 
 ### Functional requirements: what it must do
 
@@ -103,7 +111,7 @@ The business problem rarely states these, so you find them by asking four questi
 | Where must data be processed, and under which regulation? | **Residency** |
 | Who acts, under what login, and what must be recorded? | **Identity** |
 
-![Functional and infrastructure requirements feed a feasibility verdict](https://raw.githubusercontent.com/initmahesh/MLAI-community-labs/main/Cohort-Labs/cohort-11/claude-dev-certification-labs/images/m5-requirements-feasibility.png)
+![Functional and infrastructure requirements feed a feasibility verdict](images/m5-requirements-feasibility.png)
 
 Keep a short **requirements record** of the behaviors, the limits and the regulation behind each limit. Reviewers did not gather the requirements, so the record lets you show the platform choice follows from them, not from familiarity.
 
@@ -111,7 +119,7 @@ Keep a short **requirements record** of the behaviors, the limits and the regula
 
 Requirements are the first of seven phases, the same ones from earlier modules.
 
-![Seven lifecycle phases from Discovery to Iteration](https://raw.githubusercontent.com/initmahesh/MLAI-community-labs/main/Cohort-Labs/cohort-11/claude-dev-certification-labs/images/m5-lifecycle.png)
+![Seven lifecycle phases from Discovery to Iteration](images/m5-lifecycle.png)
 
 | # | Phase | What happens |
 |---|---|---|
@@ -135,11 +143,13 @@ A **gate** is a go/no-go decision between phases, and it keeps a regulated proje
 
 Two questions remain: **where does it run**, and **how do we lock its version** so an upstream change never silently changes production?
 
+![Diagram: promoting a pinned version through the eval](images/m5-4-flow.png)
+
 ### The customer's cloud picks the platform
 
 The choice is rarely about technical merit. It follows where the customer already has their cloud, login system and compliance agreements. So ask: *which platform does the customer already trust?*
 
-![The same Claude models reached through four platforms](https://raw.githubusercontent.com/initmahesh/MLAI-community-labs/main/Cohort-Labs/cohort-11/claude-dev-certification-labs/images/m5-platforms.png)
+![The same Claude models reached through four platforms](images/m5-platforms.png)
 
 | Platform | Choose it when | Identity and data |
 |---|---|---|
@@ -165,7 +175,7 @@ A **moving name** (alias) can point to a newer version over time, and to differe
 
 For Claude 4.6 and later, the ID alone is a fixed snapshot. Earlier models need the ID plus a date. Check the current rule at platform.claude.com.
 
-![Alias in development, pinned ID in production, and an eval gate for every new version](https://raw.githubusercontent.com/initmahesh/MLAI-community-labs/main/Cohort-Labs/cohort-11/claude-dev-certification-labs/images/m5-model-versioning.png)
+![Alias in development, pinned ID in production, and an eval gate for every new version](images/m5-model-versioning.png)
 
 1. **Pin the model**, not the alias.
 2. **Version the prompt and asset** with the code.
@@ -180,6 +190,8 @@ For Claude 4.6 and later, the ID alone is a fixed snapshot. Earlier models need 
 | ❌ **Skip it** | A throwaway prototype that never ships can use a moving name. |
 
 ## 5.5 Comparing Platforms and Trust Boundaries
+
+![Diagram: trust boundaries between components](images/m5-5-flow.png)
 
 ### Comparing platforms
 
@@ -197,7 +209,7 @@ For Claude 4.6 and later, the ID alone is a fixed snapshot. Earlier models need 
 
 Real applications connect several parts: an API request may start a Claude Code task, which reaches a customer system through an MCP server. Every connection is a **trust boundary**, a place where data or instructions cross from one part to the next. Map who does what before you connect anything, treat everything that crosses a boundary as **data, never as instructions**, and never assume a part is safe just because it worked alone. Give each part only the access its job needs, because the whole application is only as safe as its most over-privileged part. If a boundary cannot be secured, do not ship around it: hand it to a human owner. Regulated reviews will also ask about logging, residency and permissions, so confirm ZDR and HIPAA BAA eligibility for each part before scoping.
 
-![Components with their own credentials, separated by trust boundaries](https://raw.githubusercontent.com/initmahesh/MLAI-community-labs/main/Cohort-Labs/cohort-11/claude-dev-certification-labs/images/m5-trust-boundaries.png)
+![Components with their own credentials, separated by trust boundaries](images/m5-trust-boundaries.png)
 
 | Component | Where the boundary is | Control |
 |---|---|---|
